@@ -140,28 +140,8 @@ footer.site nav a:hover{color:var(--green)}
 
 <style>
 /* il frammento di interfaccia: le sue regole sono quelle dell'app, non del sito */
-.ui-frame{background:var(--panel-soft);border-radius:14px;padding:18px;margin:26px 0 10px}
-.ui-campo{display:flex;align-items:center;gap:10px;background:var(--ground);
-  border-radius:10px;padding:12px 14px;font-size:1.02rem}
-.ui-campo .lente{color:var(--text-dim);flex:none}
-.ui-capito{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px;
-  font-size:.86rem;color:var(--text-mid)}
-.ui-chip{background:var(--raised);border-radius:999px;padding:4px 11px;color:var(--text)}
-.ui-chip b{color:var(--green);font-weight:600}
-.ui-conta{font-size:.84rem;color:var(--text-dim);margin:14px 0 8px}
-.ui-disco{background:var(--ground);border-radius:10px;padding:13px 15px;margin-top:9px}
-.ui-disco-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
-  flex-wrap:wrap}
-.ui-disco-nome{font-weight:600}
-.ui-stato{font-size:.8rem;color:var(--text-dim)}
-.ui-riga{margin-top:11px;font-size:.9rem;line-height:1.5}
-.ui-riga .percorso{color:var(--text-mid)}
-.ui-riga mark{background:none;color:var(--green);font-weight:600}
-.ui-meta{font-size:.8rem;color:var(--text-dim);margin-top:3px}
-.ui-chiusi{margin-top:10px;font-size:.84rem;color:var(--text-dim)}
-.ui-chiusi span{display:block;margin-top:5px}
 .didascalia-ui{font-size:.82rem;color:var(--text-dim);margin:0 0 6px}
-@media(max-width:560px){.ui-frame{padding:13px}.ui-campo{font-size:.94rem}}
+@media(max-width:560px){}
 </style>
 <script type="application/ld+json">
 {
@@ -239,43 +219,6 @@ footer.site nav a:hover{color:var(--green)}
          alt="Search with the &laquo;Understood&raquo; line and results grouped by disk"
          loading="lazy" decoding="async"
          style="width:100%;height:auto;border-radius:12px;display:block;margin:26px 0 10px">
-
-      <div class="ui-capito">
-        <span>Understood:</span>
-        <span class="ui-chip">name <b>Rossi</b></span>
-        <span class="ui-chip">name <b>Bianchi</b></span>
-        <span class="ui-chip">Exact words only</span>
-      </div>
-
-      <p class="ui-conta">7 folders across 6 disks</p>
-
-      <div class="ui-disco">
-        <div class="ui-disco-top">
-          <span class="ui-disco-nome">Archive 2023</span>
-          <span class="ui-stato">not connected &middot; last seen 21 September on PC-Edit</span>
-        </div>
-        <div class="ui-riga">
-          <span class="percorso">JOBS 2023 &rsaquo; 08_230823_</span><mark>ROSSI</mark><span class="percorso"> &amp; </span><mark>BIANCHI</mark><span class="percorso">_STD4.1_23</span>
-          <div class="ui-meta">23-8-2023 &middot; 170 GB</div>
-        </div>
-      </div>
-
-      <div class="ui-disco">
-        <div class="ui-disco-top">
-          <span class="ui-disco-nome">Studio Backup</span>
-          <span class="ui-stato">not connected &middot; last seen 8 March</span>
-        </div>
-        <div class="ui-riga">
-          <span class="percorso">2023 &rsaquo; </span><mark>Rossi</mark><span class="percorso"> and </span><mark>Bianchi</mark><span class="percorso"> &mdash; edited</span>
-          <div class="ui-meta">23-8-2023 &middot; 168 GB</div>
-        </div>
-      </div>
-
-      <div class="ui-chiusi">
-        <span>2 working folders &middot; DaVinci projects, previews</span>
-        <span>85 matching only part of the names &middot; Rossi and Verdi, Neri and Bianchi&hellip;</span>
-      </div>
-    </div>
     <p class="didascalia-ui">Results are grouped by disk, and each one says whether it is connected, and where and when you last saw it.</p>
 
   </div>
