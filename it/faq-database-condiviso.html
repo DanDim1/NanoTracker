@@ -91,7 +91,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "Cos'è MariaDB? Devo installare un altro programma?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "MariaDB è il programma che fa da magazzino per l'elenco condiviso. Sta su un apparecchio che resta acceso — un NAS o un computer — e tutti gli altri gli chiedono le informazioni via rete. È gratuito, molto diffuso, e non ha un'interfaccia: una volta acceso non lo aprite mai più. Sul vostro computer non installate niente: NanoTracker gli parla e basta. Va installato solo sull'apparecchio che fa da magazzino, una volta sola. Sui NAS è un pacchetto già pronto, si installa con due clic dal negozio del NAS stesso. Su Windows è un normale programma da scaricare."
+        "text": "MariaDB è il programma che fa da magazzino per il catalogo condiviso. Sta su un apparecchio che resta acceso — un NAS o un computer — e tutti gli altri gli chiedono le informazioni via rete. È gratuito, molto diffuso, e non ha un'interfaccia: una volta acceso non lo aprite mai più. Sul vostro computer non installate niente: NanoTracker gli parla e basta. Va installato solo sull'apparecchio che fa da magazzino, una volta sola. Sui NAS è un pacchetto già pronto, si installa con due clic dal negozio del NAS stesso. Su Windows è un normale programma da scaricare."
       }
     },
     {
@@ -131,7 +131,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "Come creo un catalogo condiviso?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dipende da dove volete metterlo, e sono tre strade diverse. La guida passo passo parte proprio da questa domanda e vi mostra solo i passi della vostra situazione: su un NAS, su un computer, oppure collegarsi a uno che esiste già. In breve: si installa MariaDB sull'apparecchio che farà da magazzino (questo va fatto a mano, è un pacchetto suo), poi tutto il resto lo fa NanoTracker — crea il database, l'utente e i permessi da solo. Impostazioni → Database → Condiviso → +"
+        "text": "Dipende da dove volete metterlo, e sono tre strade diverse. La guida passo passo parte proprio da questa domanda e vi mostra solo i passi della vostra situazione: su un NAS, su un computer, oppure collegarsi a uno che esiste già. In breve: si installa MariaDB sull'apparecchio che farà da magazzino (questo va fatto a mano, è un pacchetto suo), poi tutto il resto lo fa NanoTracker — crea il catalogo, l'utente e i permessi da solo. Impostazioni → Catalogo → «Condiviso con lo studio»"
       }
     },
     {
@@ -155,7 +155,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "Come collego gli altri computer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Servono quattro informazioni: indirizzo, nome del database, utente e password — le stesse scelte quando l'avete creato. Su ogni altro computer: Impostazioni → Database → Condiviso → + → Mi collego a uno che esiste già Il pulsante \"Prova il collegamento\" vi dice subito se funziona, così non scoprite l'errore due giorni dopo."
+        "text": "Se il NAS è nella vostra stessa rete serve solo la password del catalogo: l'indirizzo lo trova NanoTracker da solo. Su ogni altro computer: Impostazioni → Catalogo → «Condiviso con lo studio» → «Collegati al catalogo dello studio». Se il NAS è in un'altra rete servono anche indirizzo, porta, nome del catalogo e utente, così non scoprite l'errore due giorni dopo."
       }
     },
     {
@@ -163,7 +163,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "Uso NanoTracker da mesi da solo. Se passo al condiviso perdo tutto?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Il catalogo che avete sul vostro computer resta dov'è, e NanoTracker sa copiarlo nel catalogo condiviso. Non dovete ricollegare né riscansionare i dischi. Impostazioni → Database → Copia del catalogo"
+        "text": "No. Il catalogo che avete sul vostro computer resta dov'è, e NanoTracker sa copiarlo nel catalogo condiviso. Non dovete ricollegare né riscansionare i dischi. Impostazioni → Catalogo → «Porta qui i dischi di prima»"
       }
     },
     {
@@ -171,7 +171,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "Come copio il catalogo dal mio computer a quello condiviso?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Aprite Impostazioni → Database e scendete fino a \"Copia del catalogo\" . Scegliete il verso: Dal mio computer al database condiviso . Premete \"Calcola cosa cambierebbe\" . Non copia ancora niente: vi dice quante cartelle verrebbero aggiunte, quante aggiornate e quante sono già uguali. Compare l'elenco dei dischi con le caselle di spunta. Lasciateli tutti, oppure togliete quelli che non volete portare. Premete \"Copia i dischi selezionati\" e aspettate la conferma. Il passo 3 esiste apposta: su un catalogo di studio nessuno dovrebbe premere un pulsante senza sapere prima quante righe si muovono. Costa un secondo."
+        "text": "Aprite Impostazioni → Catalogo e scendete fino a \"Porta qui i dischi di prima\" . Scegliete il verso: Dal mio computer al catalogo condiviso . Premete \"Calcola cosa cambierebbe\" . Non copia ancora niente: vi dice quante cartelle verrebbero aggiunte, quante aggiornate e quante sono già uguali. Compare l'elenco dei dischi con le caselle di spunta. Lasciateli tutti, oppure togliete quelli che non volete portare. Premete \"Copia i dischi selezionati\" e aspettate la conferma. Il passo 3 esiste apposta: su un catalogo di studio nessuno dovrebbe premere un pulsante senza sapere prima quante righe si muovono. Costa un secondo."
       }
     },
     {
@@ -211,7 +211,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "Come faccio a sapere quale catalogo sto usando adesso?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In basso a sinistra nella finestra di NanoTracker c'è sempre scritto il nome del database in uso. In Impostazioni → Database il pallino verde è sulla voce attiva."
+        "text": "In basso a sinistra nella finestra di NanoTracker c'è sempre scritto il nome del catalogo in uso. In Impostazioni → Catalogo il pallino verde è sulla voce attiva."
       }
     },
     {
@@ -243,7 +243,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "Posso tornare indietro al catalogo sul mio computer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sì, in qualunque momento, da Impostazioni → Database → Locale . Il catalogo del vostro computer non viene mai cancellato quando passate al condiviso: è sempre lì."
+        "text": "Sì, in qualunque momento, da Impostazioni → Catalogo → «Solo su questo computer» . Il catalogo del vostro computer non viene mai cancellato quando passate al condiviso: è sempre lì."
       }
     }
   ]
@@ -277,7 +277,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
 <details class="q">
   <summary>Cos'è MariaDB? Devo installare un altro programma?</summary>
   <div class="a">
-    <p>MariaDB è il <strong>programma che fa da magazzino</strong> per l'elenco condiviso. Sta
+    <p>MariaDB è il <strong>programma che fa da magazzino</strong> per il catalogo condiviso. Sta
     su un apparecchio che resta acceso — un NAS o un computer — e tutti gli altri gli
     chiedono le informazioni via rete. È gratuito, molto diffuso, e non ha un'interfaccia:
     una volta acceso non lo aprite mai più.</p>
@@ -342,8 +342,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
     oppure collegarsi a uno che esiste già.</p>
     <p>In breve: si installa MariaDB sull'apparecchio che farà da magazzino (questo va
     fatto a mano, è un pacchetto suo), poi <strong>tutto il resto lo fa NanoTracker</strong> —
-    crea il database, l'utente e i permessi da solo.</p>
-    <p class="via">Impostazioni → Database → Condiviso → +</p>
+    crea il catalogo, l'utente e i permessi da solo.</p>
+    <p class="via">Impostazioni → Catalogo → «Condiviso con lo studio»</p>
   </div>
 </details>
 
@@ -373,11 +373,12 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
 <details class="q">
   <summary>Come collego gli altri computer?</summary>
   <div class="a">
-    <p>Servono quattro informazioni: indirizzo, nome del database, utente e password —
-    le stesse scelte quando l'avete creato. Su ogni altro computer:</p>
-    <p class="via">Impostazioni → Database → Condiviso → + → Mi collego a uno che esiste già</p>
-    <p>Il pulsante <strong>"Prova il collegamento"</strong> vi dice subito se funziona, così non
-    scoprite l'errore due giorni dopo.</p>
+    <p>Se il NAS è nella vostra stessa rete serve solo la <strong>password del catalogo</strong>:
+    l'indirizzo lo trova NanoTracker da solo. Su ogni altro computer:</p>
+    <p class="via">Impostazioni → Catalogo → «Condiviso con lo studio» → «Collegati al catalogo dello studio»</p>
+    <p>Se il NAS è in un'altra rete servono anche indirizzo, porta, nome del catalogo e utente:
+    chi l'ha creato li copia tutti insieme con
+    <strong>«Dati per collegare un altro computer»</strong>.</p>
   </div>
 </details>
 
@@ -390,7 +391,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
     <p><strong>No.</strong> Il catalogo che avete sul vostro computer resta dov'è, e NanoTracker
     sa <strong>copiarlo</strong> nel catalogo condiviso. Non dovete ricollegare né riscansionare
     i dischi.</p>
-    <p class="via">Impostazioni → Database → Copia del catalogo</p>
+    <p class="via">Impostazioni → Catalogo → «Porta qui i dischi di prima»</p>
   </div>
 </details>
 
@@ -398,9 +399,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
   <summary>Come copio il catalogo dal mio computer a quello condiviso?</summary>
   <div class="a">
     <ol>
-      <li>Aprite <strong>Impostazioni → Database</strong> e scendete fino a
-      <strong>"Copia del catalogo"</strong>.</li>
-      <li>Scegliete il verso: <em>Dal mio computer al database condiviso</em>.</li>
+      <li>Aprite <strong>Impostazioni → Catalogo</strong> e scendete fino a
+      <strong>"Porta qui i dischi di prima"</strong>.</li>
+      <li>Scegliete il verso: <em>Dal mio computer al catalogo condiviso</em>.</li>
       <li>Premete <strong>"Calcola cosa cambierebbe"</strong>. Non copia ancora niente: vi dice
       quante cartelle verrebbero aggiunte, quante aggiornate e quante sono già uguali.</li>
       <li>Compare l'elenco dei dischi con le caselle di spunta. Lasciateli tutti, oppure
@@ -460,7 +461,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
   <summary>Come faccio a sapere quale catalogo sto usando adesso?</summary>
   <div class="a">
     <p>In basso a sinistra nella finestra di NanoTracker c'è sempre scritto il nome del
-    database in uso. In <strong>Impostazioni → Database</strong> il pallino verde è sulla voce
+    catalogo in uso. In <strong>Impostazioni → Catalogo</strong> il pallino verde è sulla voce
     attiva.</p>
   </div>
 </details>
@@ -504,7 +505,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
 <details class="q">
   <summary>Posso tornare indietro al catalogo sul mio computer?</summary>
   <div class="a">
-    <p>Sì, in qualunque momento, da <strong>Impostazioni → Database → Locale</strong>. Il catalogo
+    <p>Sì, in qualunque momento, da <strong>Impostazioni → Catalogo → «Solo su questo computer»</strong>. Il catalogo
     del vostro computer non viene mai cancellato quando passate al condiviso: è sempre lì.</p>
   </div>
 </details>

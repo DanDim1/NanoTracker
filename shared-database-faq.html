@@ -91,7 +91,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "What is MariaDB? Do I have to install another program?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "MariaDB is the program that acts as the warehouse for the shared list. It sits on something that stays switched on — a NAS or a computer — and everyone else asks it for information over the network. It is free, very widely used, and has no interface: once it is running you never open it again. On your computer you install nothing: NanoTracker simply talks to it. It only goes on the machine acting as the warehouse, once. On a NAS it is a ready-made package, installed with two clicks from the NAS's own store. On Windows it is an ordinary program to download."
+        "text": "MariaDB is the program that acts as the warehouse for the shared catalogue. It sits on something that stays switched on — a NAS or a computer — and everyone else asks it for information over the network. It is free, very widely used, and has no interface: once it is running you never open it again. On your computer you install nothing: NanoTracker simply talks to it. It only goes on the machine acting as the warehouse, once. On a NAS it is a ready-made package, installed with two clicks from the NAS's own store. On Windows it is an ordinary program to download."
       }
     },
     {
@@ -131,7 +131,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "How do I create a shared catalogue?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends where you want it, and those are three different routes. The step-by-step guide opens with exactly that question and then shows you only the steps for your situation: on a NAS, on a computer, or connecting to one that already exists. In short: you install MariaDB on whatever will act as the warehouse (that part is manual — it is its own package), and then NanoTracker does all the rest — it creates the database, the user and the permissions by itself. Settings → Database → Shared → +"
+        "text": "It depends where you want it, and those are three different routes. The step-by-step guide opens with exactly that question and then shows you only the steps for your situation: on a NAS, on a computer, or connecting to one that already exists. In short: you install MariaDB on whatever will act as the warehouse (that part is manual — it is its own package), and then NanoTracker does all the rest — it creates the catalogue, the user and the permissions by itself. Settings → Catalogue → «Shared with the studio»"
       }
     },
     {
@@ -155,7 +155,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "How do I connect the other computers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You need four things: address, database name, user and password — the same ones chosen when it was created. On every other computer: Settings → Database → Shared → + → Connect to an existing one The \"Test the connection\" button tells you straight away whether it works, so you do not find out about a typo two days later."
+        "text": "If the NAS is on your own network, all you need is the catalogue password: NanoTracker finds the address by itself. On every other computer: Settings → Catalogue → «Shared with the studio» → «Connect to the studio catalogue». If the NAS is on another network you also need the address, the port, the catalogue name and the user: whoever created it copies them all at once with \"Details for connecting another computer\"."
       }
     },
     {
@@ -163,7 +163,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "I have used NanoTracker on my own for months. Do I lose everything?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The catalogue on your computer stays where it is, and NanoTracker can copy it into the shared one. You do not have to plug in or rescan a single disk. Settings → Database → Copying the catalogue"
+        "text": "No. The catalogue on your computer stays where it is, and NanoTracker can copy it into the shared one. You do not have to plug in or rescan a single disk. Settings → Catalogue → «Bring over the disks from before»"
       }
     },
     {
@@ -171,7 +171,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "How do I copy my catalogue into the shared one?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Open Settings → Database and scroll down to \"Copying the catalogue\" . Choose the direction: From my computer to the shared database . Press \"Work out what would change\" . Nothing is copied yet: it tells you how many folders would be added, how many updated, and how many are already identical. A list of disks appears with tick boxes. Leave them all ticked, or untick the ones you do not want to bring across. Press \"Copy the selected disks\" and wait for the confirmation. Step 3 is there on purpose: with a studio catalogue nobody should press a button without first knowing how many rows will move. It costs one second."
+        "text": "Open Settings → Catalogue and scroll down to \"Bring over the disks from before\" . Choose the direction: From my computer to the shared catalogue . Press \"Work out what would change\" . Nothing is copied yet: it tells you how many folders would be added, how many updated, and how many are already identical. A list of disks appears with tick boxes. Leave them all ticked, or untick the ones you do not want to bring across. Press \"Copy the selected disks\" and wait for the confirmation. Step 3 is there on purpose: with a studio catalogue nobody should press a button without first knowing how many rows will move. It costs one second."
       }
     },
     {
@@ -211,7 +211,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "How do I know which catalogue I am using right now?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The name of the database in use is always shown at the bottom left of the NanoTracker window. In Settings → Database the green dot marks the active one."
+        "text": "The name of the catalogue in use is always shown at the bottom left of the NanoTracker window. In Settings → Catalogue the green dot marks the active one."
       }
     },
     {
@@ -243,7 +243,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "Can I go back to the catalogue on my own computer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, at any time, from Settings → Database → Local . Your computer's catalogue is never deleted when you move to the shared one: it is always there."
+        "text": "Yes, at any time, from Settings → Catalogue → «Only on this computer» . Your computer's catalogue is never deleted when you move to the shared one: it is always there."
       }
     }
   ]
@@ -278,7 +278,7 @@ situation you are in.</p>
 <details class="q">
   <summary>What is MariaDB? Do I have to install another program?</summary>
   <div class="a">
-    <p>MariaDB is the <strong>program that acts as the warehouse</strong> for the shared list.
+    <p>MariaDB is the <strong>program that acts as the warehouse</strong> for the shared catalogue.
     It sits on something that stays switched on — a NAS or a computer — and everyone else
     asks it for information over the network. It is free, very widely used, and has no
     interface: once it is running you never open it again.</p>
@@ -343,8 +343,8 @@ situation you are in.</p>
     or connecting to one that already exists.</p>
     <p>In short: you install MariaDB on whatever will act as the warehouse (that part is
     manual — it is its own package), and then <strong>NanoTracker does all the rest</strong> —
-    it creates the database, the user and the permissions by itself.</p>
-    <p class="via">Settings → Database → Shared → +</p>
+    it creates the catalogue, the user and the permissions by itself.</p>
+    <p class="via">Settings → Catalogue → «Shared with the studio»</p>
   </div>
 </details>
 
@@ -374,11 +374,13 @@ situation you are in.</p>
 <details class="q">
   <summary>How do I connect the other computers?</summary>
   <div class="a">
-    <p>You need four things: address, database name, user and password — the same ones
-    chosen when it was created. On every other computer:</p>
-    <p class="via">Settings → Database → Shared → + → Connect to an existing one</p>
-    <p>The <strong>"Test the connection"</strong> button tells you straight away whether it
-    works, so you do not find out about a typo two days later.</p>
+    <p>If the NAS is on your own network, all you need is the
+    <strong>catalogue password</strong>: NanoTracker finds the address by itself. On every
+    other computer:</p>
+    <p class="via">Settings → Catalogue → «Shared with the studio» → «Connect to the studio catalogue»</p>
+    <p>If the NAS is on another network you also need the address, the port, the catalogue
+    name and the user: whoever created it copies them all at once with
+    <strong>«Details for connecting another computer»</strong>.</p>
   </div>
 </details>
 
@@ -391,7 +393,7 @@ situation you are in.</p>
     <p><strong>No.</strong> The catalogue on your computer stays where it is, and NanoTracker
     can <strong>copy it</strong> into the shared one. You do not have to plug in or rescan a
     single disk.</p>
-    <p class="via">Settings → Database → Copying the catalogue</p>
+    <p class="via">Settings → Catalogue → «Bring over the disks from before»</p>
   </div>
 </details>
 
@@ -399,9 +401,9 @@ situation you are in.</p>
   <summary>How do I copy my catalogue into the shared one?</summary>
   <div class="a">
     <ol>
-      <li>Open <strong>Settings → Database</strong> and scroll down to
-      <strong>"Copying the catalogue"</strong>.</li>
-      <li>Choose the direction: <em>From my computer to the shared database</em>.</li>
+      <li>Open <strong>Settings → Catalogue</strong> and scroll down to
+      <strong>"Bring over the disks from before"</strong>.</li>
+      <li>Choose the direction: <em>From my computer to the shared catalogue</em>.</li>
       <li>Press <strong>"Work out what would change"</strong>. Nothing is copied yet: it tells
       you how many folders would be added, how many updated, and how many are already
       identical.</li>
@@ -459,8 +461,8 @@ situation you are in.</p>
 <details class="q">
   <summary>How do I know which catalogue I am using right now?</summary>
   <div class="a">
-    <p>The name of the database in use is always shown at the bottom left of the 
-    NanoTracker window. In <strong>Settings → Database</strong> the green dot marks the active
+    <p>The name of the catalogue in use is always shown at the bottom left of the 
+    NanoTracker window. In <strong>Settings → Catalogue</strong> the green dot marks the active
     one.</p>
   </div>
 </details>
@@ -505,7 +507,7 @@ situation you are in.</p>
 <details class="q">
   <summary>Can I go back to the catalogue on my own computer?</summary>
   <div class="a">
-    <p>Yes, at any time, from <strong>Settings → Database → Local</strong>. Your computer's
+    <p>Yes, at any time, from <strong>Settings → Catalogue → «Only on this computer»</strong>. Your computer's
     catalogue is never deleted when you move to the shared one: it is always there.</p>
   </div>
 </details>
