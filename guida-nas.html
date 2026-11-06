@@ -110,6 +110,13 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
 <p class="lede">Serve solo se lavorate in più persone. Se usate NanoTracker su un computer
 solo, va già bene così e questa pagina non vi riguarda.</p>
 
+<div class="nota" style="margin-top:22px;">
+  <p><strong>C'è anche la via guidata.</strong> In NanoTracker, <strong>Impostazioni →
+  Catalogo → «Condiviso con lo studio»</strong>, c'è <strong>«Fatti guidare da
+  Claude»</strong>: guarda com'è fatta la vostra rete, vi chiede che NAS avete e vi dice
+  cosa premere, un passo alla volta. Questa pagina è per chi preferisce leggere.</p>
+</div>
+
 <!-- ══════════ LA DOMANDA ══════════ -->
 <div id="domanda">
   <h2 style="margin-top:34px;">Cosa dovete fare?</h2>
@@ -118,18 +125,18 @@ solo, va già bene così e questa pagina non vi riguarda.</p>
 
   <div class="scelte">
     <button class="scelta" onclick="apri('nas')">
-      <b>Voglio creare il database su un NAS</b>
+      <b>Voglio creare il catalogo condiviso su un NAS</b>
       <span>Avete un NAS acceso in studio, di qualunque marca. È la scelta più comune:
       consuma poco e resta sempre disponibile.</span>
     </button>
     <button class="scelta" onclick="apri('pc')">
-      <b>Voglio creare il database su un computer</b>
+      <b>Voglio creare il catalogo condiviso su un computer</b>
       <span>Non avete un NAS, ma c'è un PC Windows che resta acceso. È la strada più
       semplice delle tre.</span>
     </button>
     <button class="scelta" onclick="apri('collega')">
-      <b>Il database esiste già, devo solo collegarmi</b>
-      <span>Un collega l'ha già creato e vi ha passato i dati, oppure li avete voi.</span>
+      <b>Il catalogo condiviso esiste già, devo solo collegarmi</b>
+      <span>Un collega l'ha già creato e vi ha dato la password del catalogo.</span>
     </button>
   </div>
 </div>
@@ -137,7 +144,7 @@ solo, va già bene così e questa pagina non vi riguarda.</p>
 <!-- ══════════ NAS ══════════ -->
 <div class="percorso" id="p-nas">
   <button class="torna" onclick="chiudi()">← Non è la mia situazione</button>
-  <h2>Creare il database su un NAS</h2>
+  <h2>Creare il catalogo condiviso su un NAS</h2>
   <p>Sette passi. I primi quattro sul NAS, gli ultimi tre in NanoTracker.</p>
 
   <div class="passo"><div class="n">1</div><div class="passo-c">
@@ -213,33 +220,38 @@ solo, va già bene così e questa pagina non vi riguarda.</p>
   <div class="passo"><div class="n">5</div><div class="passo-c">
     <p>Tornate su NanoTracker. In fondo al menu di sinistra c'è l'ingranaggio
     <strong>Impostazioni</strong>: apritelo e scorrete fino al riquadro
-    <strong>Database</strong>. Premete il <strong>+</strong> accanto a «Connessione» e scegliete
-    <strong>«Crea un nuovo database condiviso»</strong>.</p>
+    <strong>Catalogo</strong>. Alla domanda <em>«Dove tieni il catalogo dei tuoi dischi»</em>
+    scegliete <strong>«Condiviso con lo studio»</strong>.</p>
   </div></div>
 
   <div class="passo"><div class="n">6</div><div class="passo-c">
-    <p>Premete <strong>«Cerca MariaDB nella rete»</strong>. Se compare il vostro NAS,
-    cliccatelo: da lì in poi fa tutto il programma.</p>
-    <div class="nota"><p>Non lo trova? Aprite <strong>«Preferisco scrivere io l'indirizzo»</strong>,
-    scrivete l'indirizzo del NAS, lasciate la porta vuota e premete <strong>Verifica</strong>.
-    Se resta rosso, guardate più sotto: <em>se qualcosa non funziona</em>.</p></div>
+    <p>Premete <strong>«Collegati al catalogo dello studio»</strong>. NanoTracker cerca da
+    solo nella vostra rete e trova il database che avete appena installato sul NAS.</p>
+    <div class="nota"><p>Non lo trova? In fondo c'è <strong>«Il NAS è in un'altra rete?
+    Inserisci l'indirizzo a mano»</strong>: scrivete l'indirizzo del NAS e la porta del
+    passo 4. Se non si collega, guardate più sotto: <em>se qualcosa non funziona</em>.</p></div>
   </div></div>
 
   <div class="passo"><div class="n">7</div><div class="passo-c">
-    <p>Vi chiede la <strong>password del passo 3</strong>, poi un nome e una password per il
-    database nuovo. Premete <strong>Crea e collega</strong>.</p>
+    <p>Il catalogo dello studio non esiste ancora, e NanoTracker vi propone di crearlo.
+    Vi chiede la <strong>password di amministratore del passo 3</strong>, poi un nome e una
+    password <em>nuovi</em> per il catalogo. Premete <strong>«Crea il catalogo»</strong>.</p>
+    <div class="nota"><p>Qui le password sono <strong>due</strong> e non vanno confuse: quella
+    del <strong>passo 3</strong> è dell'amministratore del database e serve solo adesso;
+    quella del <strong>catalogo</strong> la scegliete voi ora, ed è quella che passerete
+    ai colleghi.</p></div>
   </div></div>
 
   <div class="fine"><p><strong>Fatto.</strong> Sugli altri computer dello studio non serve
   rifare niente di tutto questo: da questo computer aprite
-  <strong>Impostazioni → Database → Copia Credenziali</strong>, mandate quei dati ai colleghi e
+  <strong>Impostazioni → Catalogo → «Dati per collegare un altro computer»</strong>, mandate quei dati ai colleghi e
   loro seguono la terza strada di questa pagina, quella del collegamento.</p></div>
 </div>
 
 <!-- ══════════ PC ══════════ -->
 <div class="percorso" id="p-pc">
   <button class="torna" onclick="chiudi()">← Non è la mia situazione</button>
-  <h2>Creare il database su un computer</h2>
+  <h2>Creare il catalogo condiviso su un computer</h2>
   <p>Scegliete un PC Windows che <strong>resta acceso</strong> quando gli altri lavorano. Sei
   passi.</p>
 
@@ -284,50 +296,53 @@ solo, va già bene così e questa pagina non vi riguarda.</p>
 
   <div class="passo"><div class="n">6</div><div class="passo-c">
     <p>Su NanoTracker aprite l'ingranaggio <strong>Impostazioni</strong>, in fondo al menu di
-    sinistra, e scorrete fino al riquadro <strong>Database</strong>. Premete il
-    <strong>+</strong>, scegliete <strong>«Crea un nuovo database condiviso»</strong> e premete
-    <strong>«Cerca MariaDB nella rete»</strong>.</p>
-    <p>Poi vi chiede la <strong>password del passo 3</strong> e un nome per il database nuovo.
-    Premete <strong>Crea e collega</strong>.</p>
+    sinistra, e scorrete fino al riquadro <strong>Catalogo</strong>. Scegliete
+    <strong>«Condiviso con lo studio»</strong>, poi
+    <strong>«Collegati al catalogo dello studio»</strong>: NanoTracker cerca da solo nella
+    rete e trova il database che gira su questo computer.</p>
+    <p>Il catalogo non esiste ancora, e NanoTracker vi propone di crearlo: vi chiede la
+    <strong>password di amministratore del passo 3</strong>, poi un nome e una password
+    <em>nuovi</em> per il catalogo. Premete <strong>«Crea il catalogo»</strong>.</p>
     <div class="nota"><p>Se la ricerca non trova il computer, aprite
-    <strong>«Preferisco scrivere io l'indirizzo»</strong> e scrivete il numero del passo 5.</p></div>
+    <strong>«Il NAS è in un'altra rete? Inserisci l'indirizzo a mano»</strong> e scrivete
+    il numero del passo 5.</p></div>
   </div></div>
 
   <div class="fine"><p><strong>Fatto.</strong> Agli altri computer passate i dati con
-  <strong>Impostazioni → Database → Copia Credenziali</strong>: a loro serve solo la terza
+  <strong>Impostazioni → Catalogo → «Dati per collegare un altro computer»</strong>: a loro serve solo la terza
   strada di questa pagina.</p></div>
 </div>
 
 <!-- ══════════ COLLEGARSI ══════════ -->
 <div class="percorso" id="p-collega">
   <button class="torna" onclick="chiudi()">← Non è la mia situazione</button>
-  <h2>Collegarsi a un database che esiste già</h2>
-  <p>Tre passi, due minuti.</p>
+  <h2>Collegarsi a un catalogo che esiste già</h2>
+  <p>Due passi, un minuto.</p>
 
   <div class="passo"><div class="n">1</div><div class="passo-c">
-    <p>Fatevi mandare i dati da chi l'ha creato. Sul <em>suo</em> computer li trova in
-    <strong>Impostazioni → Database → Copia Credenziali</strong>: è un pulsante che copia
-    tutto in un colpo, così non deve scrivervi niente a mano e non si sbaglia.</p>
-    <details class="come"><summary>Cosa mi deve mandare, esattamente?</summary>
-      <p>Cinque cose: l'<strong>indirizzo</strong> (tipo
+    <p>Fatevi dare la <strong>password del catalogo</strong> da chi l'ha creato. Se il NAS è
+    nella vostra stessa rete non serve altro: l'indirizzo lo trova NanoTracker da solo.</p>
+    <details class="come"><summary>E se il NAS è in un'altra rete?</summary>
+      <p>Allora servono cinque cose: l'<strong>indirizzo</strong> (tipo
       <span class="esempio">192.168.1.101</span>), la <strong>porta</strong> (tipo
-      <span class="esempio">3306</span>), il <strong>nome del database</strong>, il
+      <span class="esempio">3306</span>), il <strong>nome del catalogo</strong>, il
       <strong>nome utente</strong> e la <strong>password</strong>.</p>
-      <p>Il pulsante Copia Credenziali le mette tutte insieme negli appunti: gli basta
-      incollarvele in un messaggio.</p>
+      <p>Sul computer di chi l'ha creato c'è un pulsante che le copia tutte insieme:
+      <strong>Impostazioni → Catalogo → «Dati per collegare un altro computer»</strong>.
+      Gli basta incollarvele in un messaggio.</p>
     </details>
   </div></div>
 
   <div class="passo"><div class="n">2</div><div class="passo-c">
     <p>Sul vostro computer aprite l'ingranaggio <strong>Impostazioni</strong>, in fondo al menu
-    di sinistra, scorrete fino al riquadro <strong>Database</strong>, premete il
-    <strong>+</strong> e scegliete
-    <strong>«Collegati a un database condiviso esistente»</strong>.</p>
-  </div></div>
-
-  <div class="passo"><div class="n">3</div><div class="passo-c">
-    <p>Riempite i campi con i dati ricevuti, premete <strong>Test Connessione</strong> e poi
-    <strong>Salva Connessione</strong>.</p>
+    di sinistra, scorrete fino al riquadro <strong>Catalogo</strong>, scegliete
+    <strong>«Condiviso con lo studio»</strong> e premete
+    <strong>«Collegati al catalogo dello studio»</strong>.</p>
+    <p>NanoTracker cerca nella rete, trova il catalogo dello studio e vi chiede la password:
+    scrivetela e premete <strong>Collegati</strong>.</p>
+    <div class="nota"><p>Se su questo computer avevate già catalogato dei dischi, dopo il
+    collegamento compare <strong>«Porta qui i dischi di prima»</strong>: li aggiunge al
+    catalogo dello studio senza toccare quelli dei colleghi.</p></div>
   </div></div>
 
   <div class="fine"><p><strong>Fatto.</strong> Da adesso vedete lo stesso catalogo dei vostri
@@ -366,23 +381,23 @@ solo, va già bene così e questa pagina non vi riguarda.</p>
   <p><strong>Devo tenere acceso il NAS?</strong> Solo quando lavorate. Se non risponde,
   NanoTracker torna da solo al catalogo sul vostro computer e non vi blocca.</p>
 
-  <p><strong>È sicuro?</strong> Il database resta dentro la vostra rete. Non apritelo su
+  <p><strong>È sicuro?</strong> Il catalogo resta dentro la vostra rete. Non apritelo su
   internet dal router: non serve.</p>
 </details>
 
 <footer>
-  Domande più generali — cos'è un database condiviso, i miei file finiscono sul NAS, come
+  Domande più generali — cos'è un catalogo condiviso, i miei file finiscono sul NAS, come
   porto nel condiviso il catalogo che ho già:
   <a href="/it/faq-database-condiviso.html">domande frequenti</a>.<br><br>
-  Ancora bloccati? Scriveteci dicendo a quale passo siete fermi e cosa risponde il pulsante
-  Verifica — <a href="mailto:support@nanotracker.pro">support@nanotracker.pro</a>.<br>
+  Ancora bloccati? Scriveteci dicendo a quale passo siete fermi e cosa
+  risponde NanoTracker — <a href="mailto:support@nanotracker.pro">support@nanotracker.pro</a>.<br>
   <a href="https://nanotracker.pro/">nanotracker.pro</a> &middot; <a href="/it/privacy.html">Privacy</a>
 </footer>
 
 </div>
 
 <script>
-// Una strada per volta: chi non sa cosa sia un database non deve leggere i passi
+// Una strada per volta: chi non sa cosa sia un catalogo non deve leggere i passi
 // che non lo riguardano. Niente libreria, e senza JavaScript la pagina resta
 // leggibile perche' i percorsi tornano visibili (vedi <noscript> qui sotto).
 function apri(quale) {
