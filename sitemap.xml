@@ -3,10 +3,17 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://nanotracker.pro/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://nanotracker.pro/it/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nanotracker.pro/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nanotracker.pro/"/>
+  </url>
+  <url>
+    <loc>https://nanotracker.pro/ai-assistant.html</loc>
+    <lastmod>2026-11-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://nanotracker.pro/it/assistente-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nanotracker.pro/ai-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nanotracker.pro/ai-assistant.html"/>
   </url>
   <url>
     <loc>https://nanotracker.pro/changelog.html</loc>
@@ -38,7 +45,7 @@
   </url>
   <url>
     <loc>https://nanotracker.pro/guida-nas.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://nanotracker.pro/guida-nas.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nanotracker.pro/en/nas-guide.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nanotracker.pro/en/nas-guide.html"/>
@@ -80,7 +87,7 @@
   </url>
   <url>
     <loc>https://nanotracker.pro/shared-database-faq.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://nanotracker.pro/it/faq-database-condiviso.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nanotracker.pro/shared-database-faq.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nanotracker.pro/shared-database-faq.html"/>
@@ -94,17 +101,24 @@
   </url>
   <url>
     <loc>https://nanotracker.pro/en/nas-guide.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://nanotracker.pro/guida-nas.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nanotracker.pro/en/nas-guide.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nanotracker.pro/en/nas-guide.html"/>
   </url>
   <url>
     <loc>https://nanotracker.pro/it/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://nanotracker.pro/it/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nanotracker.pro/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nanotracker.pro/"/>
+  </url>
+  <url>
+    <loc>https://nanotracker.pro/it/assistente-ai.html</loc>
+    <lastmod>2026-11-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://nanotracker.pro/it/assistente-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nanotracker.pro/ai-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nanotracker.pro/ai-assistant.html"/>
   </url>
   <url>
     <loc>https://nanotracker.pro/it/changelog.html</loc>
@@ -122,7 +136,7 @@
   </url>
   <url>
     <loc>https://nanotracker.pro/it/faq-database-condiviso.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://nanotracker.pro/it/faq-database-condiviso.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nanotracker.pro/shared-database-faq.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nanotracker.pro/shared-database-faq.html"/>
