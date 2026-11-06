@@ -108,6 +108,13 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
 <p class="lede">You only need this if several of you work together. If you use NanoTracker on
 a single computer, everything is already fine and this page is not for you.</p>
 
+<div class="nota" style="margin-top:22px;">
+  <p><strong>There is a guided route too.</strong> In NanoTracker, <strong>Settings →
+  Catalogue → «Shared with the studio»</strong>, there is <strong>«Let Claude guide
+  you»</strong>: it looks at how your network is set up, asks which NAS you have and tells
+  you what to press, one step at a time. This page is for those who would rather read.</p>
+</div>
+
 <!-- ══════════ THE QUESTION ══════════ -->
 <div id="domanda">
   <h2 style="margin-top:34px;">What do you need to do?</h2>
@@ -116,18 +123,18 @@ a single computer, everything is already fine and this page is not for you.</p>
 
   <div class="scelte">
     <button class="scelta" onclick="apri('nas')">
-      <b>I want to create the database on a NAS</b>
+      <b>I want to create the shared catalogue on a NAS</b>
       <span>You have a NAS running in the studio, whatever the brand. This is the most common
       choice: it uses little power and is always available.</span>
     </button>
     <button class="scelta" onclick="apri('pc')">
-      <b>I want to create the database on a computer</b>
+      <b>I want to create the shared catalogue on a computer</b>
       <span>You have no NAS, but there is a Windows PC that stays switched on. This is the
       simplest of the three.</span>
     </button>
     <button class="scelta" onclick="apri('collega')">
-      <b>The database already exists, I just need to connect</b>
-      <span>A colleague has already created it and sent you the details, or you have them.</span>
+      <b>The shared catalogue already exists, I just need to connect</b>
+      <span>A colleague has already created it and gave you the catalogue password.</span>
     </button>
   </div>
 </div>
@@ -135,7 +142,7 @@ a single computer, everything is already fine and this page is not for you.</p>
 <!-- ══════════ NAS ══════════ -->
 <div class="percorso" id="p-nas">
   <button class="torna" onclick="chiudi()">← That is not my situation</button>
-  <h2>Creating the database on a NAS</h2>
+  <h2>Creating the shared catalogue on a NAS</h2>
   <p>Seven steps. The first four on the NAS, the last three in NanoTracker.</p>
 
   <div class="passo"><div class="n">1</div><div class="passo-c">
@@ -210,26 +217,31 @@ a single computer, everything is already fine and this page is not for you.</p>
 
   <div class="passo"><div class="n">5</div><div class="passo-c">
     <p>Go back to NanoTracker. At the bottom of the left-hand menu there is the
-    <strong>Settings</strong> gear: open it and scroll to the <strong>Database</strong> box.
-    Press the <strong>+</strong> next to «Connection» and choose
-    <strong>«Create a new shared database»</strong>.</p>
+    <strong>Settings</strong> gear: open it and scroll to the <strong>Catalogue</strong> box.
+    Where it asks <em>«Where do you keep your disk catalogue»</em>, choose
+    <strong>«Shared with the studio»</strong>.</p>
   </div></div>
 
   <div class="passo"><div class="n">6</div><div class="passo-c">
-    <p>Press <strong>«Search for MariaDB on the network»</strong>. If your NAS shows up, click
-    it: from there the app does the rest.</p>
-    <div class="nota"><p>Not finding it? Open <strong>«I would rather type the address
-    myself»</strong>, type the NAS address, leave the port empty and press
-    <strong>Check</strong>. If it stays red, see <em>if something does not work</em> below.</p></div>
+    <p>Press <strong>«Connect to the studio catalogue»</strong>. NanoTracker searches your
+    network by itself and finds the database you have just installed on the NAS.</p>
+    <div class="nota"><p>Not finding it? At the bottom there is <strong>«Is the NAS on
+    another network? Enter the address by hand»</strong>: type the NAS address and the port
+    from step 4. If it will not connect, see <em>if something does not work</em> below.</p></div>
   </div></div>
 
   <div class="passo"><div class="n">7</div><div class="passo-c">
-    <p>It asks for the <strong>password from step 3</strong>, then a name and a password for
-    the new database. Press <strong>Create and connect</strong>.</p>
+    <p>The studio catalogue does not exist yet, and NanoTracker offers to create it. It asks
+    for the <strong>database administrator password from step 3</strong>, then a <em>new</em>
+    name and password for the catalogue. Press <strong>«Create the catalogue»</strong>.</p>
+    <div class="nota"><p>There are <strong>two</strong> passwords here and they must not be
+    confused: the one from <strong>step 3</strong> is the database administrator's and is only
+    needed now; the <strong>catalogue</strong> one you choose yourself, and that is the one
+    you will pass to your colleagues.</p></div>
   </div></div>
 
   <div class="fine"><p><strong>Done.</strong> The other computers in the studio do not need any
-  of this: on this computer open <strong>Settings → Database → Copy Credentials</strong>, send
+  of this: on this computer open <strong>Settings → Catalogue → «Details for connecting another computer»</strong>, send
   those details to your colleagues, and they follow the third route on this page — the one
   about connecting.</p></div>
 </div>
@@ -237,7 +249,7 @@ a single computer, everything is already fine and this page is not for you.</p>
 <!-- ══════════ PC ══════════ -->
 <div class="percorso" id="p-pc">
   <button class="torna" onclick="chiudi()">← That is not my situation</button>
-  <h2>Creating the database on a computer</h2>
+  <h2>Creating the shared catalogue on a computer</h2>
   <p>Pick a Windows PC that <strong>stays switched on</strong> while the others work. Six
   steps.</p>
 
@@ -283,50 +295,53 @@ a single computer, everything is already fine and this page is not for you.</p>
 
   <div class="passo"><div class="n">6</div><div class="passo-c">
     <p>In NanoTracker open the <strong>Settings</strong> gear at the bottom of the left-hand
-    menu and scroll to the <strong>Database</strong> box. Press the <strong>+</strong>, choose
-    <strong>«Create a new shared database»</strong> and press
-    <strong>«Search for MariaDB on the network»</strong>.</p>
-    <p>It then asks for the <strong>password from step 3</strong> and a name for the new
-    database. Press <strong>Create and connect</strong>.</p>
-    <div class="nota"><p>If the search does not find the computer, open
-    <strong>«I would rather type the address myself»</strong> and type the number from
+    menu and scroll to the <strong>Catalogue</strong> box. Choose
+    <strong>«Shared with the studio»</strong>, then
+    <strong>«Connect to the studio catalogue»</strong>: NanoTracker searches the network by
+    itself and finds the database running on this computer.</p>
+    <p>The catalogue does not exist yet, and NanoTracker offers to create it: it asks for the
+    <strong>database administrator password from step 3</strong>, then a <em>new</em> name and
+    password for the catalogue. Press <strong>«Create the catalogue»</strong>.</p>
+    <div class="nota"><p>If the search does not find the computer, open <strong>«Is the NAS
+    on another network? Enter the address by hand»</strong> and type the number from
     step 5.</p></div>
   </div></div>
 
   <div class="fine"><p><strong>Done.</strong> Send the details to the other computers with
-  <strong>Settings → Database → Copy Credentials</strong>: all they need is the third route on
+  <strong>Settings → Catalogue → «Details for connecting another computer»</strong>: all they need is the third route on
   this page.</p></div>
 </div>
 
 <!-- ══════════ CONNECTING ══════════ -->
 <div class="percorso" id="p-collega">
   <button class="torna" onclick="chiudi()">← That is not my situation</button>
-  <h2>Connecting to a database that already exists</h2>
-  <p>Three steps, two minutes.</p>
+  <h2>Connecting to a catalogue that already exists</h2>
+  <p>Two steps, one minute.</p>
 
   <div class="passo"><div class="n">1</div><div class="passo-c">
-    <p>Ask whoever created it to send you the details. On <em>their</em> computer they are in
-    <strong>Settings → Database → Copy Credentials</strong>: one button copies everything at
-    once, so nobody has to type anything out and nobody gets it wrong.</p>
-    <details class="come"><summary>What exactly do they need to send me?</summary>
-      <p>Five things: the <strong>address</strong> (like
+    <p>Ask whoever created it for the <strong>catalogue password</strong>. If the NAS is on
+    your own network nothing else is needed: NanoTracker finds the address by itself.</p>
+    <details class="come"><summary>What if the NAS is on another network?</summary>
+      <p>Then five things are needed: the <strong>address</strong> (like
       <span class="esempio">192.168.1.101</span>), the <strong>port</strong> (like
-      <span class="esempio">3306</span>), the <strong>database name</strong>, the
+      <span class="esempio">3306</span>), the <strong>catalogue name</strong>, the
       <strong>user name</strong> and the <strong>password</strong>.</p>
-      <p>The Copy Credentials button puts them all on the clipboard together: they just paste
-      them into a message.</p>
+      <p>On the computer of whoever created it there is a button that copies them all at once:
+      <strong>Settings → Catalogue → «Details for connecting another computer»</strong>.
+      They just paste them into a message.</p>
     </details>
   </div></div>
 
   <div class="passo"><div class="n">2</div><div class="passo-c">
     <p>On your computer open the <strong>Settings</strong> gear at the bottom of the left-hand
-    menu, scroll to the <strong>Database</strong> box, press the <strong>+</strong> and choose
-    <strong>«Connect to an existing shared database»</strong>.</p>
-  </div></div>
-
-  <div class="passo"><div class="n">3</div><div class="passo-c">
-    <p>Fill the fields with what you were sent, press <strong>Test Connection</strong> and then
-    <strong>Save Connection</strong>.</p>
+    menu, scroll to the <strong>Catalogue</strong> box, choose
+    <strong>«Shared with the studio»</strong> and press
+    <strong>«Connect to the studio catalogue»</strong>.</p>
+    <p>NanoTracker searches the network, finds the studio catalogue and asks you for the
+    password: type it and press <strong>Connect</strong>.</p>
+    <div class="nota"><p>If you had already catalogued disks on this computer, after
+    connecting <strong>«Bring over the disks from before»</strong> appears: it adds them to
+    the studio catalogue without touching your colleagues'.</p></div>
   </div></div>
 
   <div class="fine"><p><strong>Done.</strong> From now on you see the same catalogue as your
@@ -365,15 +380,15 @@ a single computer, everything is already fine and this page is not for you.</p>
   <p><strong>Does the NAS have to stay on?</strong> Only while you work. If it does not answer,
   NanoTracker falls back to the catalogue on your computer and never blocks you.</p>
 
-  <p><strong>Is it safe?</strong> The database stays inside your own network. Do not forward
+  <p><strong>Is it safe?</strong> The catalogue stays inside your own network. Do not forward
   that port on your router — there is no need.</p>
 </details>
 
 <footer>
-  Broader questions — what a shared database is, whether your files end up on the NAS, how
+  Broader questions — what a shared catalogue is, whether your files end up on the NAS, how
   to bring across the catalogue you already have:
   <a href="/shared-database-faq.html">frequently asked questions</a>.<br><br>
-  Still stuck? Write to us saying which step you are on and what the Check button says —
+  Still stuck? Write to us saying which step you are on and what NanoTracker says —
   <a href="mailto:support@nanotracker.pro">support@nanotracker.pro</a>.<br>
   <a href="https://nanotracker.pro/">nanotracker.pro</a> &middot; <a href="/privacy.html">Privacy</a>
 </footer>
@@ -381,7 +396,7 @@ a single computer, everything is already fine and this page is not for you.</p>
 </div>
 
 <script>
-// One route at a time: someone who does not know what a database is should not
+// One route at a time: someone who does not know what a catalogue is should not
 // have to read the steps that do not apply to them. No library, and without
 // JavaScript the page stays readable (see the <noscript> below).
 function apri(quale) {
