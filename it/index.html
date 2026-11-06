@@ -129,7 +129,7 @@ h1, h2, h3 { text-wrap: balance; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .chip {
   background: var(--green); color: var(--on-green);
-  font-family: var(--mono); font-weight: 700; font-size: .8rem;
+  font-family: var(--mono); font-weight: 700; font-size: 0.85rem;
   letter-spacing: .08em; padding: 3px 7px; border-radius: 5px;
 }
 .brand-name { font-weight: 600; font-size: 1.08rem; letter-spacing: -.01em; }
@@ -141,7 +141,7 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 1000px) { .site-nav { display: none; } }
 
 .head-side { display: flex; align-items: center; gap: 14px; }
-.lang { font-family: var(--mono); font-size: .72rem; display: flex; align-items: center; gap: 6px; }
+.lang { font-size: 0.82rem; display: flex; align-items: center; gap: 6px; }
 .lang .on { color: var(--text); }
 .lang a { color: var(--text-dim); text-decoration: none; }
 .lang a:hover { color: var(--text); }
@@ -177,7 +177,7 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 .eyebrow {
-  font-family: var(--mono); font-size: .72rem; letter-spacing: .16em;
+  font-family: var(--mono); font-size: 0.82rem; letter-spacing: .16em;
   text-transform: uppercase; color: var(--green);
   display: flex; align-items: center; gap: 10px; margin: 0 0 22px;
 }
@@ -191,7 +191,7 @@ h1 em { font-style: normal; color: var(--green); }
 
 .lede { font-size: var(--step-1); color: var(--text-mid); margin: 0 0 30px; max-width: 52ch; text-wrap: pretty; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
-.cta-note { font-family: var(--mono); font-size: .76rem; color: var(--text-dim); margin: 16px 0 0; }
+.cta-note { font-size: 0.85rem; color: var(--text-dim); margin: 16px 0 0; }
 
 /* ── pannello dimostrativo ─────────────────────────────────── */
 .demo {
@@ -273,15 +273,14 @@ h1 em { font-style: normal; color: var(--green); }
 
 .legend {
   display: flex; flex-wrap: wrap; gap: 10px 28px;
-  padding: 20px 0 56px; border-top: 1px solid var(--line-soft);
-  font-size: .84rem; color: var(--text-mid);
+  padding: 20px 0 56px; font-size: .84rem; color: var(--text-mid);
 }
 .legend div { display: flex; align-items: center; gap: 9px; }
 
 /* ── fasce di contenuto ────────────────────────────────────── */
 .band { padding: 76px 0; }
-.band-tinted { background: var(--panel); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
-.band-rule { border-top: 1px solid var(--line-soft); }
+.band-tinted { background: var(--panel); border-bottom: 1px solid var(--line-soft); }
+.band-rule { }
 
 .band-head { max-width: var(--reading); margin: 0 auto 44px; text-align: center; }
 h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margin: 0 0 12px; }
@@ -303,28 +302,26 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
   .cards > .card:last-child { grid-column: auto; }
 }
 .card {
-  background: var(--panel); border: 1px solid var(--line-soft);
-  border-radius: 12px; padding: 26px 24px;
+  background: var(--panel); border-radius: 12px; padding: 26px 24px;
   transition: border-color .2s ease, transform .2s ease;
 }
 .band-tinted .card { background: var(--ground); }
 .card:hover { border-color: rgba(52,211,153,.4); transform: translateY(-2px); }
 .card-ico {
   width: 40px; height: 40px; border-radius: 9px;
-  background: var(--ground); border: 1px solid var(--line);
-  display: flex; align-items: center; justify-content: center;
+  background: var(--ground); display: flex; align-items: center; justify-content: center;
   color: var(--green); margin-bottom: 18px;
 }
 .band-tinted .card-ico { background: var(--panel); }
 .card h3 { font-size: 1.06rem; margin: 0 0 9px; letter-spacing: -.015em; }
-.card p { margin: 0; font-size: .92rem; color: var(--text-mid); text-wrap: pretty; }
+.card p { margin: 0; font-size: 1rem; color: var(--text); text-wrap: pretty; }
 .card p strong { color: var(--text); font-weight: 600; }
 
 /* ── righe immagine + testo ────────────────────────────────── */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: center; }
 .split + .split { margin-top: 80px; }
 @media (max-width: 940px) { .split { grid-template-columns: 1fr; gap: 32px; } .split + .split { margin-top: 56px; } }
-.split img { border: 1px solid var(--line); border-radius: 12px; }
+.split img { border-radius: 12px; }
 .split-flip .split-media { order: 2; }
 @media (max-width: 940px) { .split-flip .split-media { order: 0; } }
 .split h3 { font-size: var(--step-2); letter-spacing: -.02em; margin: 0 0 14px; }
@@ -332,15 +329,15 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
 .split p strong { color: var(--text); }
 
 .tag {
-  display: inline-block; font-family: var(--mono); font-size: .68rem;
+  display: inline-block; font-size: 0.82rem;
   letter-spacing: .14em; text-transform: uppercase; color: var(--green);
   border: 1px solid rgba(52,211,153,.4); border-radius: 999px;
   padding: 3px 10px; margin-bottom: 14px;
 }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .pill {
-  font-family: var(--mono); font-size: .78rem; color: var(--text-mid);
-  border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+  font-size: 0.85rem; color: var(--text-mid);
+  border-radius: 999px; padding: 5px 12px;
 }
 
 /* ── prezzi ────────────────────────────────────────────────── */
@@ -350,18 +347,18 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
   background: var(--ground); border: 1px solid var(--line-soft);
   border-radius: 14px; padding: 30px 26px; display: flex; flex-direction: column; height: 100%;
 }
-.plan-best { border: 1px solid var(--green); box-shadow: 0 14px 40px -20px rgba(52,211,153,.45); position: relative; }
+.plan-best { border: 1px solid var(--green); background: var(--raised); position: relative; }
 .plan-flag {
   position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%);
   background: var(--green); color: var(--on-green);
-  font-family: var(--mono); font-size: .64rem; font-weight: 700;
+  font-family: var(--mono); font-size: 0.82rem; font-weight: 700;
   letter-spacing: .1em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
   white-space: nowrap;
 }
 .plan h3 { font-size: 1.3rem; margin: 0 0 6px; letter-spacing: -.02em; }
-.plan-for { color: var(--text-mid); font-size: .9rem; margin: 0 0 22px; }
-.price { font-size: 2.5rem; font-weight: 700; letter-spacing: -.03em; margin: 0 0 24px; font-variant-numeric: tabular-nums; }
-.price span { font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--text-dim); letter-spacing: 0; }
+.plan-for { color: var(--text-mid); font-size: .9rem; margin: 0 0 24px; }
+.price { font-size: 2.5rem; font-weight: 700; letter-spacing: -.03em; margin: 0 0 10px; font-variant-numeric: tabular-nums; }
+.price span { font-size: 0.85rem; font-weight: 400; color: var(--text-dim); letter-spacing: 0; }
 .plan ul { list-style: none; margin: 0 0 26px; padding: 0; display: flex; flex-direction: column; gap: 11px; flex: 1; }
 .plan li { display: flex; align-items: flex-start; gap: 10px; font-size: .92rem; color: var(--text-mid); }
 .plan li svg { flex: none; color: var(--green); margin-top: 3px; }
@@ -383,12 +380,12 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
    da tastiera. Se arriva compilato, l'iscrizione viene scartata. */
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px;
       opacity: 0; pointer-events: none; }
-.gate .fine { font-family: var(--mono); font-size: .7rem; color: var(--text-dim); margin: 14px 0 0; }
+.gate .fine { font-family: var(--mono); font-size: 0.82rem; color: var(--text-dim); margin: 14px 0 0; }
 
 .dls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: var(--reading); margin: 0 auto; }
 @media (max-width: 760px) { .dls { grid-template-columns: 1fr; } }
 .dl {
-  background: var(--panel); border: 1px solid var(--line-soft); border-radius: 14px;
+  background: var(--panel); border-radius: 14px;
   padding: 34px 28px; text-align: center; text-decoration: none; display: block;
   transition: border-color .2s ease, transform .2s ease;
 }
@@ -398,12 +395,12 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
 .dl:hover .btn-outline { background: var(--green); color: var(--on-green); }
 .dl h3 { font-size: 1.35rem; margin: 0 0 6px; }
 .dl-req { color: var(--text-mid); font-size: .88rem; margin: 0 0 22px; }
-.dl-meta { font-family: var(--mono); font-size: .7rem; color: var(--text-dim); margin: 14px 0 0; }
+.dl-meta { font-family: var(--mono); font-size: 0.82rem; color: var(--text-dim); margin: 14px 0 0; }
 .hidden { display: none; }
 
 /* ── domande ───────────────────────────────────────────────── */
 .faq { max-width: var(--reading); margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-.qa { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 12px; padding: 20px 24px; }
+.qa { background: var(--panel); border-radius: 12px; padding: 20px 24px; }
 .qa summary {
   cursor: pointer; font-weight: 600; list-style: none;
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
@@ -426,10 +423,10 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
     .help a { color: var(--green); font-weight: 600; text-decoration: none; }
 .help a:hover { color: var(--green-deep); text-decoration: underline; }
 
-.site-foot { border-top: 1px solid var(--line-soft); padding: 34px 0 44px; text-align: center; }
+.site-foot { padding: 34px 0 44px; text-align: center; }
 .site-foot p { color: var(--text-mid); font-size: .86rem; margin: 0 0 12px; }
 .site-foot nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; }
-.site-foot nav a { color: var(--text-dim); font-size: .8rem; text-decoration: none; }
+.site-foot nav a { color: var(--text-dim); font-size: 0.85rem; text-decoration: none; }
 .site-foot nav a:hover { color: var(--text); text-decoration: underline; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -609,8 +606,7 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
 <div class="wrap">
   <section class="hero">
     <div>
-      <p class="eyebrow">Windows e macOS · licenza una tantum</p>
-      <h1><span>Il disco è nel cassetto.</span> <em>Il tuo lavoro lo trovi lo stesso.</em></h1>
+      <h1><span>Il disco è nel cassetto.</span> <em>Il lavoro lo trovi lo stesso.</em></h1>
       <p class="lede">
         NanoTracker cataloga i tuoi dischi esterni. Scrivi il nome del cliente e ti dice
         su quale disco sta la cartella — anche se quel disco è spento, in uno scaffale,
@@ -623,10 +619,10 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
         </a>
         <a href="#prezzi" class="btn btn-ghost">Guarda i prezzi</a>
       </div>
-      <p class="cta-note">Senza carta di credito. Scarichi, installi e cerchi.</p>
+      <p class="cta-note">Windows e macOS, licenza una tantum. Senza carta di credito: scarichi, installi e cerchi.</p>
     </div>
 
-    <div class="demo">
+    <div class="demo" data-ui>
       <div class="demo-bar">
         <span class="chip">NT</span>
         <span class="demo-bar-title">Ricerca</span>
@@ -765,8 +761,8 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
     <div class="plans">
       <div class="plan">
         <h3>Prova</h3>
-        <p class="plan-for">Testa il software con i tuoi dischi.</p>
         <p class="price">0€ <span>/ 15 giorni</span></p>
+        <p class="plan-for">Testa il software con i tuoi dischi.</p>
         <ul>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5 11-11"/></svg>Tutte le funzioni sbloccate</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5 11-11"/></svg>Nessuna carta di credito</li>
@@ -777,8 +773,8 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
 
       <div class="plan">
         <h3>Solo</h3>
-        <p class="plan-for">Perfetto per freelance e nomadi digitali.</p>
         <p class="price">49€ <span>una tantum</span></p>
+        <p class="plan-for">Perfetto per freelance e nomadi digitali.</p>
         <ul>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5 11-11"/></svg>Licenza per 1 computer</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5 11-11"/></svg>macOS e Windows</li>
@@ -791,8 +787,8 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
       <div class="plan plan-best">
         <span class="plan-flag">Il più scelto</span>
         <h3>Studio</h3>
-        <p class="plan-for">Per team che condividono risorse.</p>
         <p class="price">99€ <span>una tantum</span></p>
+        <p class="plan-for">Per team che condividono risorse.</p>
         <ul>
           <li class="hi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5 11-11"/></svg>Licenza per 5 computer</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5 11-11"/></svg>macOS e Windows</li>
