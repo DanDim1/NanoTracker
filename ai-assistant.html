@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://nanotracker.pro/ai-assistant.html">
+<link rel="alternate" hreflang="it" href="https://nanotracker.pro/it/assistente-ai.html">
+<link rel="alternate" hreflang="en" href="https://nanotracker.pro/ai-assistant.html">
+<link rel="alternate" hreflang="x-default" href="https://nanotracker.pro/ai-assistant.html">
+<title>Ask Claude where your files are: NanoTracker's AI assistant</title>
+<meta name="description" content="NanoTracker connects to Claude: ask where a job is, which disks to replace, what you lose if a disk dies. Claude reads names and sizes only, never your files.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2334D399'/><text x='32' y='44' font-family='monospace' font-size='30' font-weight='bold' text-anchor='middle' fill='%230B0D10'>NT</text></svg>">
+<link rel="preload" href="/fonts/IBMPlexSans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url(/fonts/IBMPlexSans-var-latin.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/JetBrainsMono-var-latin.woff2) format('woff2')}
+</style>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NanoTracker">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://nanotracker.pro/ai-assistant.html">
+<meta property="og:title" content="Ask Claude where your files are: NanoTracker's AI assistant">
+<meta property="og:description" content="Questions about your disks, asked in plain words. Claude reads the catalogue read-only: nobody opens your files.">
+
+<style>
+:root{
+  --ground:#111316; --panel:#1A1D21; --panel-soft:#16191D; --raised:#22262C;
+  --line:#2C3138; --line-soft:#23272D;
+  --text:#F2F5F7; --text-mid:#9CA3AF; --text-dim:#828A94;
+  --green:#34D399; --green-deep:#10B981; --on-green:#0B0D10;
+  --amber:#F0883E; --slate:#94A3B8;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--text);font-family:var(--sans);
+  line-height:1.65;-webkit-font-smoothing:antialiased;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+a{color:var(--green)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;background:var(--panel);padding:8px 12px;border-radius:8px;z-index:9}
+
+header.top{border-bottom:1px solid var(--line-soft);padding:16px 0}
+header.top .wrap{display:flex;align-items:center;gap:12px}
+.chip{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+  border-radius:8px;background:var(--green);color:var(--on-green);font-family:var(--mono);
+  font-weight:700;font-size:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:600}
+.brand span span{color:var(--green)}
+header.top nav{margin-left:auto;display:flex;gap:18px}
+header.top nav a{color:var(--text-mid);text-decoration:none;font-size:.86rem}
+header.top nav a:hover{color:var(--text)}
+
+.hero{padding:56px 0 40px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--green);margin:0 0 14px}
+h1{font-size:2.35rem;line-height:1.15;letter-spacing:-.025em;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--green)}
+.lead{color:var(--text-mid);font-size:1.06rem;margin:0}
+.piattaforma{display:inline-block;margin-top:22px;background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;padding:7px 15px;font-size:.82rem;color:var(--text-mid)}
+.piattaforma b{color:var(--text);font-weight:600}
+.riga-tema{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.riga-tema .eyebrow{margin:0}
+.riga-tema .piattaforma{margin:0;font-size:.78rem;padding:5px 12px}
+
+section{padding:44px 0;border-top:1px solid var(--line-soft)}
+h2{font-size:1.5rem;letter-spacing:-.02em;margin:0 0 10px}
+h3{font-size:1.02rem;margin:0 0 6px;letter-spacing:-.01em}
+.intro{color:var(--text-mid);margin:0 0 26px}
+p{margin:0 0 14px}
+
+.segnale{display:flex;gap:18px;padding:20px 0;border-top:1px solid var(--line-soft)}
+.segnale:first-of-type{border-top:0}
+.num{flex:0 0 32px;height:32px;border-radius:9px;background:var(--raised);color:var(--green);
+  font-family:var(--mono);font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.segnale p{color:var(--text-mid);margin:0 0 10px}
+.tecnico{font-family:var(--mono);font-size:.76rem;color:var(--text-dim);
+  background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:8px;padding:8px 11px;margin:0}
+
+table{width:100%;border-collapse:collapse;margin:8px 0 0}
+th{text-align:left;font-size:.74rem;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-dim);font-weight:500;padding:0 0 10px;border-bottom:1px solid var(--line)}
+td{padding:14px 0;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--text-mid);font-size:.94rem}
+td:first-child{width:38%;padding-right:22px;color:var(--text);font-weight:500}
+
+.pannello{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:8px}
+.pannello .nome{font-weight:600;margin:0 0 10px}
+.pastiglia{display:inline-block;font-size:.76rem;font-family:var(--mono);letter-spacing:.06em;
+  text-transform:uppercase;border-radius:999px;padding:4px 11px;margin:0 0 14px}
+.pastiglia.giallo{background:rgba(240,136,62,.14);color:var(--amber);border:1px solid rgba(240,136,62,.35)}
+.pannello .frase{color:var(--text);margin:0 0 6px}
+.pannello .spiega{color:var(--text-mid);font-size:.94rem;margin:0 0 18px}
+.numeri{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);
+  border:1px solid var(--line-soft);border-radius:10px;overflow:hidden}
+.numeri div{background:var(--panel-soft);padding:12px 14px}
+.numeri dt{font-size:.74rem;color:var(--text-dim);margin:0 0 3px}
+.numeri dd{margin:0;font-family:var(--mono);font-size:.92rem}
+.didascalia{color:var(--text-dim);font-size:.82rem;margin:10px 0 0;text-align:center}
+
+.stati{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.stato{background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px}
+.stato b{display:block;font-size:.9rem;margin-bottom:2px}
+.stato span{color:var(--text-dim);font-size:.82rem}
+
+details.q{border:1px solid var(--line);border-radius:11px;padding:14px 17px;margin-bottom:9px;background:var(--panel)}
+details.q summary{cursor:pointer;font-weight:600;font-size:.98rem}
+details.q .a{color:var(--text-mid);font-size:.94rem;margin-top:10px}
+details.q .a p{margin:0 0 10px}
+details.q .a p:last-child{margin:0}
+
+.chiusura{text-align:center;padding:52px 0}
+.chiusura h2{font-size:1.75rem;margin-bottom:8px}
+.chiusura p{color:var(--text-mid)}
+.btn{display:inline-block;background:var(--green);color:var(--on-green);text-decoration:none;
+  font-weight:600;border-radius:10px;padding:13px 26px;margin-top:10px}
+.btn:hover{background:var(--green-deep)}
+
+footer.site{border-top:1px solid var(--line);padding:32px 0 44px;text-align:center;background:var(--panel-soft)}
+footer.site p{color:var(--text-dim);font-size:.84rem;margin:0 0 12px}
+footer.site nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin-bottom:8px}
+footer.site nav a{color:var(--text-mid);font-size:.82rem;text-decoration:none}
+footer.site nav.legale a{color:var(--text-dim);font-size:.8rem}
+footer.site nav a:hover{color:var(--green)}
+
+@media(max-width:600px){
+  h1{font-size:1.85rem}
+  .numeri,.stati{grid-template-columns:1fr}
+  .segnale{flex-direction:column;gap:10px}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  td{border-bottom:0;padding:0}
+  td:first-child{width:auto;padding:0 0 4px}
+  tr{display:block;padding:14px 0;border-bottom:1px solid var(--line-soft)}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can Claude read my files or my photos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. NanoTracker only hands over the catalogue: folder names, sizes, which disk they are on and when that disk was last seen. It does not open your files, does not read them and does not copy them anywhere. Every action is read-only: none of them can delete, move or change anything."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to pay for another subscription?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not to us. You use the Claude app already on your computer, with your own account: NanoTracker simply answers its questions about the catalogue. We never see your conversations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with ChatGPT or Gemini?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not for now: it works with Claude. Gemini is not available because Google has closed this kind of connection to personal accounts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I quit NanoTracker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude tells you: questions about the catalogue answer that NanoTracker needs opening. The window itself you can close whenever you like, as long as the program stays running - the icon by the clock."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#contenuto">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="chip">NT</span><span>Nano<span>Tracker</span></span></a>
+    <nav>
+      <a href="/#prezzi">Pricing</a>
+      <a href="/#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenuto">
+<div class="hero">
+  <div class="wrap">
+    <div class="riga-tema">
+      <p class="eyebrow">AI assistant</p>
+      <p class="piattaforma">In NanoTracker for Windows and macOS.</p>
+    </div>
+    <h1>&ldquo;Where is the Rossi job?&rdquo;<br><em>Just ask Claude.</em></h1>
+    <p class="lead">NanoTracker connects to Claude, the AI app you may already have on your computer. From then on you ask about your disks in plain words, in any conversation: looking it up in the catalogue is his job.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Three steps, once and for all</h2>
+    <p class="intro">You connect it once and it stays connected. After that there is nothing special to open.</p>
+
+    <div class="segnale">
+      <div class="num">1</div>
+      <div>
+        <h3>Connect Claude</h3>
+        <p>In NanoTracker: <strong>Connectors &rarr; AI assistant &rarr; Connect</strong>. If you do not have Claude, the same screen takes you to the download.</p>
+      </div>
+    </div>
+
+    <div class="segnale">
+      <div class="num">2</div>
+      <div>
+        <h3>Open any conversation</h3>
+        <p>No special place, no need to mention NanoTracker. A chat like any other.</p>
+      </div>
+    </div>
+
+    <div class="segnale">
+      <div class="num">3</div>
+      <div>
+        <h3>Ask</h3>
+        <p>When Claude consults the catalogue a line with the NanoTracker mark appears: that is how you know it is looking at your disks. The first answer can take a couple of minutes; the ones after that are quick.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What you can ask</h2>
+    <p class="intro">These are not commands to learn: they are ordinary questions. They work, and they are the kind of thing a studio asks itself every day.</p>
+
+    <div class="pannello">
+      <p class="nome">&ldquo;Where is the Rossi job?&rdquo;</p>
+      <p class="spiega">It tells you which disk it is on and in which folder, even if that disk is switched off in a drawer right now.</p>
+    </div>
+
+    <div class="pannello">
+      <p class="nome">&ldquo;What do I lose if the Archive 2022 disk dies?&rdquo;</p>
+      <p class="spiega">It looks at what is on that disk and how much of it also exists somewhere else. Whatever it cannot find anywhere else is the answer.</p>
+    </div>
+
+    <div class="pannello">
+      <p class="nome">&ldquo;Which disks should I replace?&rdquo;</p>
+      <p class="spiega">It reads what each disk says about itself &mdash; bad sectors, hours of work, wear &mdash; and tells you in plain English. <a href="/disk-health.html">How disk health works</a>.</p>
+    </div>
+
+    <div class="pannello">
+      <p class="nome">&ldquo;Help me set up the studio&rsquo;s shared catalogue.&rdquo;</p>
+      <p class="spiega">It looks at how your network is set up, asks which NAS you have and tells you what to press, one step at a time. If you would rather read, there is <a href="/en/nas-guide.html">the illustrated guide</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Can Claude see my files?</h2>
+    <p class="intro">It is the first thing everybody asks, and it is the right question. The answer is no, and it is worth explaining why.</p>
+
+    <div class="q">
+      <h3>It sees the catalogue, not the contents</h3>
+      <p>NanoTracker hands over what it has: folder names, how much space they take, which disk they are on, when that disk was last seen. Your files are not opened, not read and not copied anywhere &mdash; not by him, not by us.</p>
+    </div>
+
+    <div class="q">
+      <h3>It can only look</h3>
+      <p>Every action NanoTracker makes available is <strong>read-only</strong>. Not one of them deletes, moves or changes anything: even if it wanted to, it could not.</p>
+    </div>
+
+    <div class="q">
+      <h3>Passwords do not leave</h3>
+      <p>Before answering, NanoTracker strips passwords, the licence key and your email address out of every reply, and shortens the paths that contain your user name. Those never reach Claude, not even by accident.</p>
+    </div>
+
+    <div class="q">
+      <h3>You can see what it asked, and you can switch it off</h3>
+      <p>The Assistant panel lists the recent requests, one per line. And there is a switch: turned off, any question about the catalogue gets a no.</p>
+    </div>
+
+    <div class="q">
+      <h3>The subscription is yours</h3>
+      <p>You use your own Claude account, not ours. The conversations stay between you and him: we do not see them and we do not pay anything on your behalf.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What you need</h2>
+    <p class="intro">Not much, but it is worth saying in full.</p>
+
+    <div class="segnale">
+      <div class="num">&bull;</div>
+      <div>
+        <h3>The Claude app on your computer</h3>
+        <p>The one from <span class="tecnico">claude.ai</span>, for Windows or for macOS. For now the connection works with Claude.</p>
+      </div>
+    </div>
+
+    <div class="segnale">
+      <div class="num">&bull;</div>
+      <div>
+        <h3>NanoTracker running</h3>
+        <p>The icon by the clock has to be there. The window you can close: there is no need to keep it open.</p>
+      </div>
+    </div>
+
+    <div class="segnale">
+      <div class="num">&bull;</div>
+      <div>
+        <h3>For studio questions, a Studio licence</h3>
+        <p>Questions about your own disks work with any licence. The ones about the shared catalogue &mdash; which computers use it, where it is, how to connect another one &mdash; belong to the Studio licence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="chiusura">
+  <div class="wrap">
+    <h2>You already have the catalogue. Now you can talk to it.</h2>
+    <p>Free trial &mdash; pay once, no subscription.</p>
+    <a class="btn" href="/#download">Download NanoTracker</a>
+  </div>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 NanoTracker by Sixpeaks. All rights reserved.</p>
+    <nav aria-label="Guides">
+      <a href="/find-files-offline-drives.html">Finding work on drives that are off</a>
+      <a href="/offline-media-which-drive.html">Media offline: which drive?</a>
+      <a href="/en/nas-guide.html">Catalogue across computers</a>
+      <a href="/shared-database-faq.html">Shared catalogue FAQ</a>
+      <a href="/is-my-drive-failing.html">Is the drive failing?</a>
+      <a href="/reallocated-sectors-explained.html">Reallocated sectors</a>
+      <a href="/external-drive-not-recognized.html">Drive not showing up</a>
+    </nav>
+    <nav class="legale" aria-label="Legal links">
+      <a href="/terms.html">Terms of Service</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/refund.html">Refund Policy</a>
+      <a href="/changelog.html">Version</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c49dc1dda10948f59561e98eba162800"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
