@@ -236,7 +236,7 @@ footer.site nav a:hover{color:var(--green)}
     <p class="intro">Results appear as you type, from the third letter, without pressing Enter. Above them sits a line saying what NanoTracker understood: if it got something wrong, remove that piece with one click.</p>
 
     <div class="ui-frame" data-ui>
-      <div class="ui-campo"><span class="lente">&#9906;</span><span>job rossi and bianchi</span></div>
+      <div class="ui-campo"><span class="lente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span>job rossi and bianchi</span></div>
 
       <div class="ui-capito">
         <span>Understood:</span>
@@ -363,25 +363,25 @@ footer.site nav a:hover{color:var(--green)}
   <div class="wrap">
     <h2>Common questions</h2>
 
-    <div class="q">
-      <h3>Do I have to learn a syntax or commands?</h3>
-      <p>No. You write the way you speak: "weddings last summer", "rossi 2023", "july jobs". NanoTracker shows above the results what it understood of your sentence, piece by piece, and any piece can be removed with one click to widen the search.</p>
-    </div>
+    <details class="q">
+      <summary>Do I have to learn a syntax or commands?</summary>
+      <div class="a"><p>No. You write the way you speak: "weddings last summer", "rossi 2023", "july jobs". NanoTracker shows above the results what it understood of your sentence, piece by piece, and any piece can be removed with one click to widen the search.</p></div>
+    </details>
 
-    <div class="q">
-      <h3>How does it know when a job was shot?</h3>
-      <p>It reads the date written in the folder name, in the ways studios actually write them: 23-8-2023, 18.7.25, 13 07 2021, 20250718, 230823, 18 July 2026. And it is careful not to read dates where there are none: ENK4.1_23 is not 4 January 2023.</p>
-    </div>
+    <details class="q">
+      <summary>How does it know when a job was shot?</summary>
+      <div class="a"><p>It reads the date written in the folder name, in the ways studios actually write them: 23-8-2023, 18.7.25, 13 07 2021, 20250718, 230823, 18 July 2026. And it is careful not to read dates where there are none: ENK4.1_23 is not 4 January 2023.</p></div>
+    </details>
 
-    <div class="q">
-      <h3>What if I mistype a name?</h3>
-      <p>If a word exists nowhere in the catalogue, NanoTracker takes the nearest one that does and says so. It tolerates one mistake in words up to seven letters and two from eight up; below four letters it corrects nothing, because that would be guessing.</p>
-    </div>
+    <details class="q">
+      <summary>What if I mistype a name?</summary>
+      <div class="a"><p>If a word exists nowhere in the catalogue, NanoTracker takes the nearest one that does and says so. It tolerates one mistake in words up to seven letters and two from eight up; below four letters it corrects nothing, because that would be guessing.</p></div>
+    </details>
 
-    <div class="q">
-      <h3>Why was it slow before?</h3>
-      <p>Because looking for part of a word inside half a million rows means reading all of them, and a modest NAS reads them off the disk every time. NanoTracker now keeps a copy of the paths alone on your computer, built for searching, and keeps it in step by itself. On the test catalogue: from 8.6 seconds to 0.1-0.3.</p>
-    </div>
+    <details class="q">
+      <summary>Why was it slow before?</summary>
+      <div class="a"><p>Because looking for part of a word inside half a million rows means reading all of them, and a modest NAS reads them off the disk every time. NanoTracker now keeps a copy of the paths alone on your computer, built for searching, and keeps it in step by itself. On the test catalogue: from 8.6 seconds to 0.1-0.3.</p></div>
+    </details>
 
   </div>
 </section>

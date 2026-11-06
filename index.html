@@ -47,6 +47,12 @@
 <style>
 @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url(/fonts/IBMPlexSans-var-latin.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/JetBrainsMono-var-latin.woff2) format('woff2')}
+
+/* Le righe di risultato ferme nella fascia della ricerca: stesso aspetto
+   della demo dell'hero, senza animazione. */
+.dl-righe { list-style: none; margin: 0; padding: 0; background: var(--panel);
+  border-radius: 12px; padding: 10px; }
+.dl-righe .row { animation: none; opacity: 1; }
 </style>
 
 <script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
@@ -135,8 +141,8 @@ h1, h2, h3 { text-wrap: balance; }
   border-bottom: 1px solid var(--line-soft);
 }
 .site-head .wrap {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 20px; padding-top: 14px; padding-bottom: 14px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px 20px; padding-top: 14px; padding-bottom: 14px;
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .chip {
@@ -150,7 +156,13 @@ h1, h2, h3 { text-wrap: balance; }
 .site-nav { display: flex; gap: 24px; font-size: .9rem; color: var(--text-mid); }
 .site-nav a { text-decoration: none; transition: color .18s ease; }
 .site-nav a:hover { color: var(--text); }
-@media (max-width: 1000px) { .site-nav { display: none; } }
+/* Sotto i 1000px il menu non sparisce del tutto: restano le due voci di chi
+   sta decidendo. Un menu a comparsa sarebbe da costruire e da mantenere;
+   queste due costano una riga. */
+@media (max-width: 1000px) {
+  .site-nav a:not(.sempre) { display: none; }
+  .site-nav { gap: 16px; }
+}
 
 .head-side { display: flex; align-items: center; gap: 14px; }
 .lang { font-size: 0.82rem; display: flex; align-items: center; gap: 6px; }
@@ -304,7 +316,7 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
 
 /* Le colonne si riducono di numero invece di stringersi: sotto i 1060px
    tre card starebbero in ~270px l'una, con righe da trenta caratteri. */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 @media (max-width: 1060px) {
   .cards { grid-template-columns: repeat(2, 1fr); }
   .cards > .card:last-child { grid-column: 1 / -1; }
@@ -370,7 +382,7 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
 .plan h3 { font-size: 1.3rem; margin: 0 0 6px; letter-spacing: -.02em; }
 .plan-for { color: var(--text-mid); font-size: .9rem; margin: 0 0 24px; }
 .price { font-size: 2.5rem; font-weight: 700; letter-spacing: -.03em; margin: 0 0 10px; font-variant-numeric: tabular-nums; }
-.price span { font-size: 0.85rem; font-weight: 400; color: var(--text-dim); letter-spacing: 0; }
+.price span { font-size: 0.85rem; font-weight: 400; color: var(--text-mid); letter-spacing: 0; }
 .plan ul { list-style: none; margin: 0 0 26px; padding: 0; display: flex; flex-direction: column; gap: 11px; flex: 1; }
 .plan li { display: flex; align-items: flex-start; gap: 10px; font-size: .92rem; color: var(--text-mid); }
 .plan li svg { flex: none; color: var(--green); margin-top: 3px; }
@@ -594,16 +606,16 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
     <nav class="site-nav" aria-label="Site sections">
       <a href="#come-funziona">How it works</a>
       <a href="#connettori">Connectors</a>
-      <a href="#prezzi">Pricing</a>
+      <a href="#prezzi" class="sempre">Pricing</a>
       <a href="#download">Download</a>
       <a href="/changelog.html">Version</a>
-      <a href="#faq">FAQ</a>
+      <a href="#faq" class="sempre">FAQ</a>
       <a href="#supporto">Support</a>
     </nav>
 
     <div class="head-side">
       <span class="lang">
-        <a href="/it/" onclick="localStorage.setItem('nt_lang_override','it')" title="Italiano">IT</a><i>|</i><span class="on">EN</span>
+        <a href="/it/" onclick="localStorage.setItem('nt_lang_override','it')" title="Italiano">IT</a><i aria-hidden="true">|</i><span class="on">EN</span>
       </span>
       <a href="#download" class="btn btn-outline btn-sm">Download</a>
     </div>
@@ -684,43 +696,63 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
       <p>Photographers, videographers and studios: we solved your number one problem.</p>
     </div>
 
-    <div class="cards">
+        <div class="split" style="margin-bottom:46px">
+      <ul class="dl-righe" data-ui>
+        <li class="row s-drawer">
+          <span class="row-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h7A1.5 1.5 0 0 1 19 10v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 3 17Z"/></svg></span>
+          <span class="row-main">
+            <span class="row-name"><mark>Antonini</mark> Wedding 2024</span>
+            <span class="row-path">PHOTOS \ 2024 \ Antonini</span>
+          </span>
+          <span class="row-disk">
+            <span class="disk-name">ARCHIVE 2024</span>
+            <span class="disk-state"><span class="dot"></span>in a drawer</span>
+          </span>
+        </li>
+        <li class="row s-drawer">
+          <span class="row-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h7A1.5 1.5 0 0 1 19 10v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 3 17Z"/></svg></span>
+          <span class="row-main">
+            <span class="row-name"><mark>Antonini</mark>_RAW_ProRes</span>
+            <span class="row-path">FOOTAGE \ Antonini</span>
+          </span>
+          <span class="row-disk">
+            <span class="disk-name">ASMT 4TB #2</span>
+            <span class="disk-state"><span class="dot"></span>in a drawer</span>
+          </span>
+        </li>
+        <li class="row s-online">
+          <span class="row-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h7A1.5 1.5 0 0 1 19 10v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 3 17Z"/></svg></span>
+          <span class="row-main">
+            <span class="row-name"><mark>Antonini</mark> - Color</span>
+            <span class="row-path">PROJECTS \ Resolve \ Antonini</span>
+          </span>
+          <span class="row-disk">
+            <span class="disk-name">WORK SSD</span>
+            <span class="disk-state"><span class="dot"></span>connected</span>
+          </span>
+        </li>
+      </ul>
+      <div>
+        <h3>The drive is in a drawer. The answer comes anyway.</h3>
+        <p>Type the client's name and NanoTracker tells you <strong>which drive</strong> the folder is on and the path, before you even plug it in. And you search for it the way you speak: &ldquo;weddings last summer&rdquo; is enough.</p>
+        <p><a class="lk-guida" href="/smart-search.html">How it understands your sentence</a> &middot; <a class="lk-guida" href="/find-files-offline-drives.html">Finding work on switched-off drives</a>.</p>
+      </div>
+    </div>
+
+<div class="cards">
       <div class="card">
-        <div class="card-ico">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="13.5" width="19" height="7.5" rx="2"/><path d="M5.8 13.5 8 3.5h8l2.2 10"/><path d="M6.5 17.3h.01M10 17.3h.01"/></svg>
-        </div>
         <h3>Optimised for projects</h3>
         <p>NanoTracker doesn't clutter your catalogue by tracking millions of individual files (unless you want it to). It tracks <strong>folders</strong> by default. Search a client name or an event and get the result instantly.</p>
       </div>
-
       <div class="card">
-        <div class="card-ico">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-8.5 8 9.3 9.3 0 0 1-3-.5L4.5 20.5l1.3-3.8a7.7 7.7 0 0 1-1.3-4.2c0-4.4 3.6-7.5 8-7.5s8 3.1 8 6.5Z"/></svg>
-        </div>
         <h3>Just ask Claude</h3>
         <p>Connect NanoTracker to Claude and ask about your disks in any conversation: where the Rossi job is, which disks to replace, what you lose if one dies. Claude reads <strong>names and sizes only</strong>, never your files. <a class="lk-guida" href="/ai-assistant.html">How the AI assistant works</a>.</p>
       </div>
-
       <div class="card">
-        <div class="card-ico">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3.8l2.4-7 4 14 2.4-7H21"/></svg>
-        </div>
         <h3>It warns you before it breaks</h3>
         <p>Every disk keeps counters about itself: bad sectors, hours of work, wear. NanoTracker reads them and tells you <strong>in plain English</strong> &mdash; and only raises its voice when there is really something to do. <a class="lk-guida" href="/disk-health.html">How disk health works</a>.</p>
       </div>
-
       <div class="card">
-        <div class="card-ico">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.4 11h5.2"/></svg>
-        </div>
-        <h3>Instant offline search</h3>
-        <p>Drive in a drawer? No problem. Query the catalogue and NanoTracker tells you the <strong>exact drive name</strong> and the path where your work is stored, before you even plug it in. And you search for it the way you speak: &ldquo;weddings last summer&rdquo; is enough. <a class="lk-guida" href="/smart-search.html">How it understands your sentence</a> &middot; <a class="lk-guida" href="/find-files-offline-drives.html">Finding work on switched-off drives</a>.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-ico">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8" r="3.2"/><path d="M2.8 19.5c0-3.1 2.6-5.2 5.7-5.2s5.7 2.1 5.7 5.2"/><path d="M16.2 5.2a3 3 0 0 1 0 5.7"/><path d="M17.6 14.7c2.1.5 3.6 2.2 3.6 4.8"/></svg>
-        </div>
         <h3>Shared catalogue for the studio</h3>
         <p>Work in a team? Point every studio computer at the same <strong>catalogue</strong>. If John downloads a job on his PC today, Jane finds it with a search from her Mac tomorrow. Fully synced.</p>
       </div>
@@ -819,20 +851,7 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
       <p>Free 15-day trial. No credit card required.</p>
     </div>
 
-    <div id="downloadEmailGate" class="gate">
-      <p>Enter your email to access the download.</p>
-      <form id="downloadEmailForm" onsubmit="unlockDownload(event)">
-        <label for="downloadEmail" class="sr-only">Email address</label>
-        <input type="email" id="downloadEmail" required placeholder="Your email">
-        <input type="text" id="dlWebsite" name="website" class="hp"
-               tabindex="-1" autocomplete="off" aria-hidden="true"
-               placeholder="Do not fill">
-        <button type="submit" class="btn btn-primary">Download</button>
-      </form>
-      <p class="fine">No spam. Only important product updates.</p>
-    </div>
-
-    <div id="downloadCards" class="dls hidden">
+    <div id="downloadCards" class="dls">
       <a href="https://github.com/DanDim1/NanoTracker/releases/download/win-v1.8.0/NanoTracker_Setup_v1.8.0.exe" id="dlWin" class="dl">
         <span class="dl-os">
           <svg width="40" height="40" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M0 93.7l183.6-25.3v177.4H0V93.7zm0 324.6l183.6 25.3V268.4H0v149.9zm203.8 28L448 480V268.4H203.8v177.9zm0-380.6v180.1H448V32L203.8 65.7z"/></svg>
@@ -852,6 +871,19 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
         <span class="btn btn-outline">Download for macOS</span>
         <p class="dl-meta" id="dlMacMeta">NanoTracker_v1.8.3.dmg — 119 MB</p>
       </a>
+    </div>
+
+    <div id="downloadEmailGate" class="gate">
+      <p>Want to know when an update comes out? Leave your email — it is optional.</p>
+      <form id="downloadEmailForm" onsubmit="unlockDownload(event)">
+        <label for="downloadEmail" class="sr-only">Email address</label>
+        <input type="email" id="downloadEmail" placeholder="Your email">
+        <input type="text" id="dlWebsite" name="website" class="hp"
+               tabindex="-1" autocomplete="off" aria-hidden="true"
+               placeholder="Do not fill">
+        <button type="submit" class="btn btn-outline">Keep me posted</button>
+      </form>
+      <p class="fine">No spam. Only the updates that matter.</p>
     </div>
   </div>
 </section>
@@ -908,17 +940,11 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
     </div>
     <div class="help">
       <div class="card">
-        <div class="card-ico">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-        </div>
         <h3>Email support</h3>
         <p>For questions about licences, setup and technical issues.</p>
         <p style="margin-top:16px"><a href="mailto:support@nanotracker.pro">support@nanotracker.pro</a></p>
       </div>
       <div class="card">
-        <div class="card-ico">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5a4 4 0 0 1 4 4v1.5a4 4 0 0 1-8 0V8.5a4 4 0 0 1 4-4Z"/><path d="M8 10H4.5M20 10h-3.5M7 15H4M20 15h-3M12 14.5v6M8.5 20a4.5 4.5 0 0 0 7 0"/></svg>
-        </div>
         <h3>Bug report</h3>
         <p>Found a bug? Write to us and we'll fix it.</p>
         <p style="margin-top:16px"><a href="mailto:support@nanotracker.pro?subject=Bug%20Report%20NanoTracker">Report a problem</a></p>
@@ -1091,7 +1117,8 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
       try { localStorage.setItem(K_OK, email); } catch (_) {}
       btn.textContent = testo;
       btn.disabled = false;
-      sblocca();
+      var riquadro = document.getElementById('downloadEmailGate');
+      if (riquadro) riquadro.innerHTML = '<p>Done: we will let you know when a new version is out.</p>';
     });
   };
 
