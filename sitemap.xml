@@ -93,6 +93,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nanotracker.pro/shared-database-faq.html"/>
   </url>
   <url>
+    <loc>https://nanotracker.pro/smart-search.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://nanotracker.pro/it/ricerca-intelligente.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nanotracker.pro/smart-search.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nanotracker.pro/smart-search.html"/>
+  </url>
+  <url>
     <loc>https://nanotracker.pro/terms.html</loc>
     <lastmod>2026-09-24</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://nanotracker.pro/it/terms.html"/>
@@ -168,6 +174,12 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://nanotracker.pro/it/refund.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nanotracker.pro/refund.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nanotracker.pro/refund.html"/>
+  </url>
+  <url>
+    <loc>https://nanotracker.pro/it/ricerca-intelligente.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://nanotracker.pro/it/ricerca-intelligente.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nanotracker.pro/smart-search.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nanotracker.pro/smart-search.html"/>
   </url>
   <url>
     <loc>https://nanotracker.pro/it/salute-dischi.html</loc>

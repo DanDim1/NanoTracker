@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://nanotracker.pro/it/ricerca-intelligente.html">
+<link rel="alternate" hreflang="it" href="https://nanotracker.pro/it/ricerca-intelligente.html">
+<link rel="alternate" hreflang="en" href="https://nanotracker.pro/smart-search.html">
+<link rel="alternate" hreflang="x-default" href="https://nanotracker.pro/smart-search.html">
+<title>Cercare nei dischi scrivendo come si parla</title>
+<meta name="description" content="«Matrimoni estate scorsa», «Rossi 2023»: NanoTracker capisce la frase, legge le date nei nomi delle cartelle e risponde in un decimo di secondo.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2334D399'/><text x='32' y='44' font-family='monospace' font-size='30' font-weight='bold' text-anchor='middle' fill='%230B0D10'>NT</text></svg>">
+<link rel="preload" href="/fonts/IBMPlexSans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url(/fonts/IBMPlexSans-var-latin.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/JetBrainsMono-var-latin.woff2) format('woff2')}
+</style>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NanoTracker">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://nanotracker.pro/it/ricerca-intelligente.html">
+<meta property="og:title" content="Cercare nei dischi scrivendo come si parla">
+<meta property="og:description" content="La ricerca capisce la frase e legge le date scritte nei nomi delle cartelle. Da 8,6 secondi a 0,2.">
+
+<style>
+:root{
+  --ground:#111316; --panel:#1A1D21; --panel-soft:#16191D; --raised:#22262C;
+  --line:#2C3138; --line-soft:#23272D;
+  --text:#F2F5F7; --text-mid:#9CA3AF; --text-dim:#828A94;
+  --green:#34D399; --green-deep:#10B981; --on-green:#0B0D10;
+  --amber:#F0883E; --slate:#94A3B8;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--text);font-family:var(--sans);
+  line-height:1.65;-webkit-font-smoothing:antialiased;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+a{color:var(--green)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;background:var(--panel);padding:8px 12px;border-radius:8px;z-index:9}
+
+header.top{border-bottom:1px solid var(--line-soft);padding:16px 0}
+header.top .wrap{display:flex;align-items:center;gap:12px}
+.chip{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+  border-radius:8px;background:var(--green);color:var(--on-green);font-family:var(--mono);
+  font-weight:700;font-size:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:600}
+.brand span span{color:var(--green)}
+header.top nav{margin-left:auto;display:flex;gap:18px}
+header.top nav a{color:var(--text-mid);text-decoration:none;font-size:.86rem}
+header.top nav a:hover{color:var(--text)}
+
+.hero{padding:56px 0 40px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--green);margin:0 0 14px}
+h1{font-size:2.35rem;line-height:1.15;letter-spacing:-.025em;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--green)}
+.lead{color:var(--text-mid);font-size:1.06rem;margin:0}
+.piattaforma{display:inline-block;margin-top:22px;background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;padding:7px 15px;font-size:.82rem;color:var(--text-mid)}
+.piattaforma b{color:var(--text);font-weight:600}
+.riga-tema{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.riga-tema .eyebrow{margin:0}
+.riga-tema .piattaforma{margin:0;font-size:.78rem;padding:5px 12px}
+
+section{padding:44px 0;border-top:1px solid var(--line-soft)}
+h2{font-size:1.5rem;letter-spacing:-.02em;margin:0 0 10px}
+h3{font-size:1.02rem;margin:0 0 6px;letter-spacing:-.01em}
+.intro{color:var(--text-mid);margin:0 0 26px}
+p{margin:0 0 14px}
+
+.segnale{display:flex;gap:18px;padding:20px 0;border-top:1px solid var(--line-soft)}
+.segnale:first-of-type{border-top:0}
+.num{flex:0 0 32px;height:32px;border-radius:9px;background:var(--raised);color:var(--green);
+  font-family:var(--mono);font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.segnale p{color:var(--text-mid);margin:0 0 10px}
+.tecnico{font-family:var(--mono);font-size:.76rem;color:var(--text-dim);
+  background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:8px;padding:8px 11px;margin:0}
+
+table{width:100%;border-collapse:collapse;margin:8px 0 0}
+th{text-align:left;font-size:.74rem;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-dim);font-weight:500;padding:0 0 10px;border-bottom:1px solid var(--line)}
+td{padding:14px 0;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--text-mid);font-size:.94rem}
+td:first-child{width:38%;padding-right:22px;color:var(--text);font-weight:500}
+
+.pannello{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:8px}
+.pannello .nome{font-weight:600;margin:0 0 10px}
+.pastiglia{display:inline-block;font-size:.76rem;font-family:var(--mono);letter-spacing:.06em;
+  text-transform:uppercase;border-radius:999px;padding:4px 11px;margin:0 0 14px}
+.pastiglia.giallo{background:rgba(240,136,62,.14);color:var(--amber);border:1px solid rgba(240,136,62,.35)}
+.pannello .frase{color:var(--text);margin:0 0 6px}
+.pannello .spiega{color:var(--text-mid);font-size:.94rem;margin:0 0 18px}
+.numeri{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);
+  border:1px solid var(--line-soft);border-radius:10px;overflow:hidden}
+.numeri div{background:var(--panel-soft);padding:12px 14px}
+.numeri dt{font-size:.74rem;color:var(--text-dim);margin:0 0 3px}
+.numeri dd{margin:0;font-family:var(--mono);font-size:.92rem}
+.didascalia{color:var(--text-dim);font-size:.82rem;margin:10px 0 0;text-align:center}
+
+.stati{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.stato{background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px}
+.stato b{display:block;font-size:.9rem;margin-bottom:2px}
+.stato span{color:var(--text-dim);font-size:.82rem}
+
+details.q{border:1px solid var(--line);border-radius:11px;padding:14px 17px;margin-bottom:9px;background:var(--panel)}
+details.q summary{cursor:pointer;font-weight:600;font-size:.98rem}
+details.q .a{color:var(--text-mid);font-size:.94rem;margin-top:10px}
+details.q .a p{margin:0 0 10px}
+details.q .a p:last-child{margin:0}
+
+.chiusura{text-align:center;padding:52px 0}
+.chiusura h2{font-size:1.75rem;margin-bottom:8px}
+.chiusura p{color:var(--text-mid)}
+.btn{display:inline-block;background:var(--green);color:var(--on-green);text-decoration:none;
+  font-weight:600;border-radius:10px;padding:13px 26px;margin-top:10px}
+.btn:hover{background:var(--green-deep)}
+
+footer.site{border-top:1px solid var(--line);padding:32px 0 44px;text-align:center;background:var(--panel-soft)}
+footer.site p{color:var(--text-dim);font-size:.84rem;margin:0 0 12px}
+footer.site nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin-bottom:8px}
+footer.site nav a{color:var(--text-mid);font-size:.82rem;text-decoration:none}
+footer.site nav.legale a{color:var(--text-dim);font-size:.8rem}
+footer.site nav a:hover{color:var(--green)}
+
+@media(max-width:600px){
+  h1{font-size:1.85rem}
+  .numeri,.stati{grid-template-columns:1fr}
+  .segnale{flex-direction:column;gap:10px}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  td{border-bottom:0;padding:0}
+  td:first-child{width:auto;padding:0 0 4px}
+  tr{display:block;padding:14px 0;border-bottom:1px solid var(--line-soft)}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+
+
+<style>
+/* il frammento di interfaccia: le sue regole sono quelle dell'app, non del sito */
+.ui-frame{background:var(--panel-soft);border-radius:14px;padding:18px;margin:26px 0 10px}
+.ui-campo{display:flex;align-items:center;gap:10px;background:var(--ground);
+  border-radius:10px;padding:12px 14px;font-size:1.02rem}
+.ui-campo .lente{color:var(--text-dim);flex:none}
+.ui-capito{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px;
+  font-size:.86rem;color:var(--text-mid)}
+.ui-chip{background:var(--raised);border-radius:999px;padding:4px 11px;color:var(--text)}
+.ui-chip b{color:var(--green);font-weight:600}
+.ui-conta{font-size:.84rem;color:var(--text-dim);margin:14px 0 8px}
+.ui-disco{background:var(--ground);border-radius:10px;padding:13px 15px;margin-top:9px}
+.ui-disco-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  flex-wrap:wrap}
+.ui-disco-nome{font-weight:600}
+.ui-stato{font-size:.8rem;color:var(--text-dim)}
+.ui-riga{margin-top:11px;font-size:.9rem;line-height:1.5}
+.ui-riga .percorso{color:var(--text-mid)}
+.ui-riga mark{background:none;color:var(--green);font-weight:600}
+.ui-meta{font-size:.8rem;color:var(--text-dim);margin-top:3px}
+.ui-chiusi{margin-top:10px;font-size:.84rem;color:var(--text-dim)}
+.ui-chiusi span{display:block;margin-top:5px}
+.didascalia-ui{font-size:.82rem;color:var(--text-dim);margin:0 0 6px}
+@media(max-width:560px){.ui-frame{padding:13px}.ui-campo{font-size:.94rem}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Devo imparare una sintassi o dei comandi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Si scrive come si parla: \"matrimoni estate scorsa\", \"rossi 2023\", \"lavori di luglio\". NanoTracker mostra sopra i risultati che cosa ha capito della frase, pezzo per pezzo, e ogni pezzo si pu\u00f2 togliere con un clic per allargare la ricerca."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Come fa a sapere quando \u00e8 stato girato un lavoro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Legge la data scritta nel nome della cartella, nei modi in cui la scrivono gli studi: 23-8-2023, 18.7.25, 13 07 2021, 20250718, 230823, 18 Luglio 2026. E sta attento a non prendere per date cose che non lo sono: ENK4.1_23 non \u00e8 il 4 gennaio 2023."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "E se sbaglio a scrivere un nome?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Se una parola non esiste da nessuna parte nel catalogo, NanoTracker prende la pi\u00f9 vicina che esiste e lo dice. Tollera un errore nelle parole fino a sette lettere e due da otto in su; sotto le quattro lettere non corregge niente, perch\u00e9 sarebbe tirare a indovinare."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Perch\u00e9 prima era lenta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Perch\u00e9 cercare un pezzo di parola dentro mezzo milione di righe obbliga a rileggerle tutte, e su un NAS da poco prezzo questo vuol dire secondi. Adesso NanoTracker tiene sul computer una copia del solo elenco dei percorsi, fatta apposta per cercare, e la riallinea da sola. Sul catalogo di prova: da 8,6 secondi a 0,1-0,3."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/it/"><span class="chip">NT</span><span>Nano<span>Tracker</span></span></a>
+    <nav>
+      <a href="/it/#prezzi">Prezzi</a>
+      <a href="/it/#download">Scarica</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenuto">
+<div class="hero">
+  <div class="wrap">
+    <div class="riga-tema">
+      <p class="eyebrow">Ricerca intelligente</p>
+      <p class="piattaforma">In NanoTracker per Windows e macOS.</p>
+    </div>
+    <h1>Scrivi come parli.<br><em>Al resto pensa lui.</em></h1>
+    <p class="lead">&laquo;Matrimoni estate scorsa&raquo;. &laquo;Rossi 2023&raquo;. &laquo;Lavori di luglio sul disco Archivio&raquo;. Non sono comandi da imparare: &egrave; la frase che diresti a un collega, e NanoTracker ti mostra che cosa ne ha capito prima di rispondere.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Com&rsquo;&egrave; fatta</h2>
+    <p class="intro">I risultati compaiono mentre scrivi, dalla terza lettera, senza premere Invio. Sopra di essi c&rsquo;&egrave; una riga che dice che cosa NanoTracker ha capito: se ha capito male, togli il pezzo sbagliato con un clic.</p>
+
+    <div class="ui-frame" data-ui>
+      <div class="ui-campo"><span class="lente">&#9906;</span><span>lavoro rossi e bianchi</span></div>
+
+      <div class="ui-capito">
+        <span>Ho capito:</span>
+        <span class="ui-chip">nome <b>Rossi</b></span>
+        <span class="ui-chip">nome <b>Bianchi</b></span>
+        <span class="ui-chip">Solo le parole esatte</span>
+      </div>
+
+      <p class="ui-conta">7 cartelle su 6 dischi</p>
+
+      <div class="ui-disco">
+        <div class="ui-disco-top">
+          <span class="ui-disco-nome">Archivio 2023</span>
+          <span class="ui-stato">non collegato &middot; visto il 21 settembre su PC-Montaggio</span>
+        </div>
+        <div class="ui-riga">
+          <span class="percorso">LAVORI 2023 &rsaquo; 08_230823_</span><mark>ROSSI</mark><span class="percorso"> &amp; </span><mark>BIANCHI</mark><span class="percorso">_STD4.1_23</span>
+          <div class="ui-meta">23-8-2023 &middot; 170 GB</div>
+        </div>
+      </div>
+
+      <div class="ui-disco">
+        <div class="ui-disco-top">
+          <span class="ui-disco-nome">Backup Studio</span>
+          <span class="ui-stato">non collegato &middot; visto l&rsquo;8 marzo</span>
+        </div>
+        <div class="ui-riga">
+          <span class="percorso">2023 &rsaquo; </span><mark>Rossi</mark><span class="percorso"> e </span><mark>Bianchi</mark><span class="percorso"> &mdash; montato</span>
+          <div class="ui-meta">23-8-2023 &middot; 168 GB</div>
+        </div>
+      </div>
+
+      <div class="ui-chiusi">
+        <span>2 cartelle di servizio &middot; progetti DaVinci, anteprime</span>
+        <span>85 con solo una parte dei nomi &middot; Rossi e Verdi, Neri e Bianchi&hellip;</span>
+      </div>
+    </div>
+    <p class="didascalia-ui">La ricerca raggruppa per disco e dice di ognuno se &egrave; collegato, dove e quando l&rsquo;hai visto l&rsquo;ultima volta.</p>
+
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Che cosa capisce</h2>
+    <p class="intro">Quattro cose, e sono quelle che si dicono davvero parlando di un archivio.</p>
+
+    <div class="segnale">
+      <div class="num">1</div>
+      <div>
+        <h3>I nomi, anche scritti storti</h3>
+        <p>Se una parola nel catalogo non esiste, prende la pi&ugrave; vicina che esiste e te lo dice. Tollera un errore fino a sette lettere e due da otto in su; sotto le quattro non corregge, perch&eacute; sarebbe tirare a indovinare.</p>
+      </div>
+    </div>
+
+    <div class="segnale">
+      <div class="num">2</div>
+      <div>
+        <h3>Le date nascoste nei nomi delle cartelle</h3>
+        <p>Nessuno scrive le date allo stesso modo, e NanoTracker le legge comunque: <span class="tecnico">23-8-2023</span>, <span class="tecnico">18.7.25</span>, <span class="tecnico">13 07 2021</span>, <span class="tecnico">20250718</span>, <span class="tecnico">230823</span>, <span class="tecnico">18 Luglio 2026</span>. E non prende per date cose che non lo sono: <span class="tecnico">ENK4.1_23</span> non &egrave; il 4 gennaio 2023.</p>
+      </div>
+    </div>
+
+    <div class="segnale">
+      <div class="num">3</div>
+      <div>
+        <h3>I periodi detti come li diresti</h3>
+        <p>&laquo;Estate scorsa&raquo; sono giugno, luglio e agosto dell&rsquo;anno passato. Un mese senza anno &egrave; l&rsquo;ultimo passato: a novembre, &laquo;luglio&raquo; &egrave; il luglio di quest&rsquo;anno. &laquo;Anno scorso&raquo; &egrave; l&rsquo;anno scorso.</p>
+      </div>
+    </div>
+
+    <div class="segnale">
+      <div class="num">4</div>
+      <div>
+        <h3>Su quale disco, e se &egrave; collegato</h3>
+        <p>&laquo;Sul disco Archivio&raquo; restringe a quel disco. &laquo;Solo collegati&raquo; lascia fuori quelli nel cassetto, quando ti serve qualcosa adesso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ti dice anche perch&eacute;</h2>
+    <p class="intro">Una ricerca per periodo ha un problema che nessuno racconta: non tutte le cartelle hanno una data nel nome. Nasconderle sarebbe comodo e sbagliato, perch&eacute; quella che cerchi potrebbe essere l&igrave;.</p>
+
+    <div class="q">
+      <h3>Quelle che tornano del tutto</h3>
+      <p>Nome e periodo combaciano: sono in cima, e di ognuna &egrave; scritta la data che NanoTracker ha letto nel nome.</p>
+    </div>
+
+    <div class="q">
+      <h3>Quelle che tornano a met&agrave;</h3>
+      <p>Il nome del cliente c&rsquo;&egrave;, ma nel nome della cartella c&rsquo;&egrave; solo l&rsquo;anno e non il mese. Non sono la risposta, ma potrebbero esserlo: stanno subito sotto, dichiarate per quello che sono.</p>
+    </div>
+
+    <div class="q">
+      <h3>Quelle senza data</h3>
+      <p>Cartelle il cui nome non dice quando. Vengono dopo, e non vengono buttate via.</p>
+    </div>
+
+    <div class="q">
+      <h3>E quelle che non ti interessano</h3>
+      <p>Cache dei programmi, anteprime, progetti di servizio, e le cartelle che contengono solo una parte dei nomi cercati: restano in fondo, chiuse, con scritto quante sono. Un clic e si aprono.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Da nove secondi a un battito di ciglia</h2>
+    <p class="intro">Su un catalogo di studio vero &mdash; mezzo milione di cartelle su un NAS da poco prezzo &mdash; cercare un nome voleva dire aspettare.</p>
+
+    <div class="pannello">
+      <p class="nome">8,6 secondi &rarr; 0,1-0,3 secondi</p>
+      <p class="spiega">Cercare un pezzo di parola dentro mezzo milione di righe obbliga a rileggerle tutte, e un NAS piccolo le rilegge dal disco ogni volta. Adesso NanoTracker tiene sul computer una copia del solo elenco dei percorsi, fatta apposta per cercare, e la riallinea da sola: riscarica soltanto i dischi che sono cambiati.</p>
+    </div>
+
+    <p class="intro">Il catalogo vero resta dov&rsquo;&egrave;, e nessuno lo tocca: la copia serve solo a cercare. Se non &egrave; ancora pronta, la ricerca funziona come prima &mdash; non ti accorgi di niente, se non che diventa rapida.</p>
+  </div>
+</section>
+
+<section id="domande">
+  <div class="wrap">
+    <h2>Domande frequenti</h2>
+
+    <div class="q">
+      <h3>Devo imparare una sintassi o dei comandi?</h3>
+      <p>No. Si scrive come si parla: "matrimoni estate scorsa", "rossi 2023", "lavori di luglio". NanoTracker mostra sopra i risultati che cosa ha capito della frase, pezzo per pezzo, e ogni pezzo si può togliere con un clic per allargare la ricerca.</p>
+    </div>
+
+    <div class="q">
+      <h3>Come fa a sapere quando è stato girato un lavoro?</h3>
+      <p>Legge la data scritta nel nome della cartella, nei modi in cui la scrivono gli studi: 23-8-2023, 18.7.25, 13 07 2021, 20250718, 230823, 18 Luglio 2026. E sta attento a non prendere per date cose che non lo sono: ENK4.1_23 non è il 4 gennaio 2023.</p>
+    </div>
+
+    <div class="q">
+      <h3>E se sbaglio a scrivere un nome?</h3>
+      <p>Se una parola non esiste da nessuna parte nel catalogo, NanoTracker prende la più vicina che esiste e lo dice. Tollera un errore nelle parole fino a sette lettere e due da otto in su; sotto le quattro lettere non corregge niente, perché sarebbe tirare a indovinare.</p>
+    </div>
+
+    <div class="q">
+      <h3>Perché prima era lenta?</h3>
+      <p>Perché cercare un pezzo di parola dentro mezzo milione di righe obbliga a rileggerle tutte, e su un NAS da poco prezzo questo vuol dire secondi. Adesso NanoTracker tiene sul computer una copia del solo elenco dei percorsi, fatta apposta per cercare, e la riallinea da sola. Sul catalogo di prova: da 8,6 secondi a 0,1-0,3.</p>
+    </div>
+
+  </div>
+</section>
+
+<div class="chiusura">
+  <div class="wrap">
+    <h2>Il disco &egrave; nel cassetto. La risposta arriva lo stesso.</h2>
+    <p>Prova gratuita &mdash; pagamento una volta sola, nessun abbonamento.</p>
+    <a class="btn" href="/it/#download">Scarica NanoTracker</a>
+  </div>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 NanoTracker di Sixpeaks. Tutti i diritti riservati.</p>
+    <nav aria-label="Guide">
+      <a href="/it/trovare-file-dischi-spenti.html">Ritrovare il lavoro su dischi spenti</a>
+      <a href="/it/media-offline-quale-disco.html">Media offline: quale disco?</a>
+      <a href="/guida-nas.html">Catalogo su più computer</a>
+      <a href="/it/faq-database-condiviso.html">Domande sul catalogo condiviso</a>
+      <a href="/it/salute-dischi.html">Salute: quali valori contano</a>
+      <a href="/it/il-disco-sta-per-rompersi.html">Il disco sta per rompersi?</a>
+      <a href="/it/settori-riallocati-cosa-significano.html">Settori riallocati</a>
+      <a href="/it/disco-non-riconosciuto.html">Il disco non si vede</a>
+    </nav>
+    <nav class="legale" aria-label="Link legali">
+      <a href="/it/terms.html">Termini di servizio</a>
+      <a href="/it/privacy.html">Privacy</a>
+      <a href="/it/refund.html">Politica di rimborso</a>
+      <a href="/it/changelog.html">Versioni</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c49dc1dda10948f59561e98eba162800"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
