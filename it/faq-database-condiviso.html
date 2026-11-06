@@ -163,7 +163,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "Uso NanoTracker da mesi da solo. Se passo al condiviso perdo tutto?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Il catalogo che avete sul vostro computer resta dov'è, e NanoTracker sa copiarlo nel catalogo condiviso. Non dovete ricollegare né riscansionare i dischi. Impostazioni → Catalogo → «Porta qui i dischi di prima»"
+        "text": "No. Il catalogo che avete sul vostro computer resta dov'è, e NanoTracker sa copiarlo nel catalogo condiviso. Non dovete ricollegare né riscansionare i dischi. Impostazioni → Catalogo → «Copia qui i dischi catalogati su questo computer»"
       }
     },
     {
@@ -171,7 +171,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "Come copio il catalogo dal mio computer a quello condiviso?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Aprite Impostazioni → Catalogo e scendete fino a \"Porta qui i dischi di prima\" . Scegliete il verso: Dal mio computer al catalogo condiviso . Premete \"Calcola cosa cambierebbe\" . Non copia ancora niente: vi dice quante cartelle verrebbero aggiunte, quante aggiornate e quante sono già uguali. Compare l'elenco dei dischi con le caselle di spunta. Lasciateli tutti, oppure togliete quelli che non volete portare. Premete \"Copia i dischi selezionati\" e aspettate la conferma. Il passo 3 esiste apposta: su un catalogo di studio nessuno dovrebbe premere un pulsante senza sapere prima quante righe si muovono. Costa un secondo."
+        "text": "Aprite Impostazioni → Catalogo: se su questo computer avete già catalogato dei dischi, compare \"Copia qui i dischi catalogati su questo computer\" . Scegliete il verso: Dal mio computer al catalogo condiviso . Premete \"Calcola cosa cambierebbe\" . Non copia ancora niente: vi dice quante cartelle verrebbero aggiunte, quante aggiornate e quante sono già uguali. Compare l'elenco dei dischi con le caselle di spunta. Lasciateli tutti, oppure togliete quelli che non volete portare. Premete \"Copia i dischi selezionati\" e aspettate la conferma. Il passo 3 esiste apposta: su un catalogo di studio nessuno dovrebbe premere un pulsante senza sapere prima quante righe si muovono. Costa un secondo."
       }
     },
     {
@@ -211,7 +211,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "Come faccio a sapere quale catalogo sto usando adesso?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In basso a sinistra nella finestra di NanoTracker c'è sempre scritto il nome del catalogo in uso. In Impostazioni → Catalogo il pallino verde è sulla voce attiva."
+        "text": "In basso a sinistra nella finestra di NanoTracker c'è sempre scritto scritto se state lavorando sul catalogo di questo computer o su quello condiviso, e se il condiviso non è raggiungibile. In Impostazioni → Catalogo il pallino verde è sulla voce attiva."
       }
     },
     {
@@ -354,9 +354,11 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
     nel programma del NAS sul computer, oppure dal router alla voce dispositivi collegati:
     la <a href="/guida-nas.html">guida</a> ha un riquadro apposito con quattro modi per
     scoprirlo, e altrettanti per tutto il resto.</p>
-    <p>La porta quasi sempre è <code>3306</code> e potete lasciarla com'è. NanoTracker ha un
-    pulsante <strong>"Verifica NAS"</strong> che la prova da solo e vi dice se il NAS risponde,
-    prima ancora di chiedervi una password.</p>
+    <p>La porta quasi sempre è <code>3306</code> e potete lasciarla com'è. Di solito non vi serve saperli: premendo
+    <strong>«Collegati al catalogo dello studio»</strong> NanoTracker cerca il NAS da solo.
+    Se non lo trova, in fondo c'è <strong>«Il NAS è in un'altra rete? Inserisci l'indirizzo
+    a mano»</strong>, e lì il pulsante <strong>"Verifica NAS"</strong> prova l'indirizzo e vi
+    dice se il NAS risponde, prima ancora di chiedervi una password.</p>
   </div>
 </details>
 
@@ -391,7 +393,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
     <p><strong>No.</strong> Il catalogo che avete sul vostro computer resta dov'è, e NanoTracker
     sa <strong>copiarlo</strong> nel catalogo condiviso. Non dovete ricollegare né riscansionare
     i dischi.</p>
-    <p class="via">Impostazioni → Catalogo → «Porta qui i dischi di prima»</p>
+    <p class="via">Impostazioni → Catalogo → «Copia qui i dischi catalogati su questo computer»</p>
   </div>
 </details>
 
@@ -399,8 +401,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
   <summary>Come copio il catalogo dal mio computer a quello condiviso?</summary>
   <div class="a">
     <ol>
-      <li>Aprite <strong>Impostazioni → Catalogo</strong> e scendete fino a
-      <strong>"Porta qui i dischi di prima"</strong>.</li>
+      <li>Aprite <strong>Impostazioni → Catalogo</strong>: se su questo computer avete già
+      catalogato dei dischi, compare
+      <strong>"Copia qui i dischi catalogati su questo computer"</strong>.</li>
       <li>Scegliete il verso: <em>Dal mio computer al catalogo condiviso</em>.</li>
       <li>Premete <strong>"Calcola cosa cambierebbe"</strong>. Non copia ancora niente: vi dice
       quante cartelle verrebbero aggiunte, quante aggiornate e quante sono già uguali.</li>
@@ -460,9 +463,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
 <details class="q">
   <summary>Come faccio a sapere quale catalogo sto usando adesso?</summary>
   <div class="a">
-    <p>In basso a sinistra nella finestra di NanoTracker c'è sempre scritto il nome del
-    catalogo in uso. In <strong>Impostazioni → Catalogo</strong> il pallino verde è sulla voce
-    attiva.</p>
+    <p>In basso a sinistra nella finestra di NanoTracker c'è sempre scritto scritto se state lavorando sul catalogo di questo
+    computer o su quello condiviso, e se il condiviso non è raggiungibile. In
+    <strong>Impostazioni → Catalogo</strong> il pallino verde è sulla voce attiva.</p>
   </div>
 </details>
 

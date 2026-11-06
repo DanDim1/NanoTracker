@@ -155,7 +155,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "How do I connect the other computers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If the NAS is on your own network, all you need is the catalogue password: NanoTracker finds the address by itself. On every other computer: Settings → Catalogue → «Shared with the studio» → «Connect to the studio catalogue». If the NAS is on another network you also need the address, the port, the catalogue name and the user: whoever created it copies them all at once with \"Details for connecting another computer\"."
+        "text": "If the NAS is on your own network, all you need is the catalogue password: NanoTracker finds the address by itself. On every other computer: Settings → Catalogue → «Shared with the studio» → «Connect to the studio catalogue». If the NAS is on another network you also need the address, the port, the catalogue name and the user: whoever created it copies them all at once with \"Details to connect another computer\"."
       }
     },
     {
@@ -163,7 +163,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "I have used NanoTracker on my own for months. Do I lose everything?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The catalogue on your computer stays where it is, and NanoTracker can copy it into the shared one. You do not have to plug in or rescan a single disk. Settings → Catalogue → «Bring over the disks from before»"
+        "text": "No. The catalogue on your computer stays where it is, and NanoTracker can copy it into the shared one. You do not have to plug in or rescan a single disk. Settings → Catalogue → «Copy here the disks cataloged on this computer»"
       }
     },
     {
@@ -171,7 +171,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "How do I copy my catalogue into the shared one?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Open Settings → Catalogue and scroll down to \"Bring over the disks from before\" . Choose the direction: From my computer to the shared catalogue . Press \"Work out what would change\" . Nothing is copied yet: it tells you how many folders would be added, how many updated, and how many are already identical. A list of disks appears with tick boxes. Leave them all ticked, or untick the ones you do not want to bring across. Press \"Copy the selected disks\" and wait for the confirmation. Step 3 is there on purpose: with a studio catalogue nobody should press a button without first knowing how many rows will move. It costs one second."
+        "text": "Open Settings → Catalogue: if you have already cataloged disks on this computer, \"Copy here the disks cataloged on this computer\" appears . Choose the direction: From my computer to the shared catalogue . Press \"Work out what would change\" . Nothing is copied yet: it tells you how many folders would be added, how many updated, and how many are already identical. A list of disks appears with tick boxes. Leave them all ticked, or untick the ones you do not want to bring across. Press \"Copy the selected disks\" and wait for the confirmation. Step 3 is there on purpose: with a studio catalogue nobody should press a button without first knowing how many rows will move. It costs one second."
       }
     },
     {
@@ -211,7 +211,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "How do I know which catalogue I am using right now?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The name of the catalogue in use is always shown at the bottom left of the NanoTracker window. In Settings → Catalogue the green dot marks the active one."
+        "text": "The bottom left of the NanoTracker window always says whether you are working on this computer's catalogue or on the shared one, and whether the shared one is unreachable. In Settings → Catalogue the green dot marks the active one."
       }
     },
     {
@@ -355,8 +355,11 @@ situation you are in.</p>
     find it in the NAS's own program on your computer, or in your router under connected
     devices: the <a href="/en/nas-guide.html">guide</a> has a dedicated box with four ways to
     find it, and the same for everything else it asks you for.</p>
-    <p>The port is almost always <code>3306</code> and you can leave it alone. NanoTracker
-    has a <strong>"Check NAS"</strong> button that tries it for you and tells you whether the
+    <p>The port is almost always <code>3306</code> and you can leave it alone. You usually do not need to know them: pressing
+    <strong>«Connect to the studio catalogue»</strong> makes NanoTracker look for the NAS by
+    itself. If it does not find it, at the bottom there is <strong>«Is the NAS on another
+    network? Enter the address by hand»</strong>, and there the <strong>"Check NAS"</strong>
+    button tries the address and tells you whether the
     NAS answers, before it even asks you for a password.</p>
   </div>
 </details>
@@ -380,7 +383,7 @@ situation you are in.</p>
     <p class="via">Settings → Catalogue → «Shared with the studio» → «Connect to the studio catalogue»</p>
     <p>If the NAS is on another network you also need the address, the port, the catalogue
     name and the user: whoever created it copies them all at once with
-    <strong>«Details for connecting another computer»</strong>.</p>
+    <strong>«Details to connect another computer»</strong>.</p>
   </div>
 </details>
 
@@ -393,7 +396,7 @@ situation you are in.</p>
     <p><strong>No.</strong> The catalogue on your computer stays where it is, and NanoTracker
     can <strong>copy it</strong> into the shared one. You do not have to plug in or rescan a
     single disk.</p>
-    <p class="via">Settings → Catalogue → «Bring over the disks from before»</p>
+    <p class="via">Settings → Catalogue → «Copy here the disks cataloged on this computer»</p>
   </div>
 </details>
 
@@ -401,8 +404,9 @@ situation you are in.</p>
   <summary>How do I copy my catalogue into the shared one?</summary>
   <div class="a">
     <ol>
-      <li>Open <strong>Settings → Catalogue</strong> and scroll down to
-      <strong>"Bring over the disks from before"</strong>.</li>
+      <li>Open <strong>Settings → Catalogue</strong>: if you have already cataloged disks on
+      this computer, <strong>"Copy here the disks cataloged on this computer"</strong>
+      appears.</li>
       <li>Choose the direction: <em>From my computer to the shared catalogue</em>.</li>
       <li>Press <strong>"Work out what would change"</strong>. Nothing is copied yet: it tells
       you how many folders would be added, how many updated, and how many are already
@@ -461,7 +465,7 @@ situation you are in.</p>
 <details class="q">
   <summary>How do I know which catalogue I am using right now?</summary>
   <div class="a">
-    <p>The name of the catalogue in use is always shown at the bottom left of the 
+    <p>The bottom left of the window always says which catalogue you are working on at the bottom left of the 
     NanoTracker window. In <strong>Settings → Catalogue</strong> the green dot marks the active
     one.</p>
   </div>
