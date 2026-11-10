@@ -143,7 +143,7 @@ footer.site nav a:hover{color:var(--green)}
       "name": "Which programs does it read?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "DaVinci Resolve, Adobe Premiere Pro and Adobe Lightroom Classic. It finds their projects and catalogues on your machine by itself, and reads them where they sit."
+        "text": "DaVinci Resolve, Adobe Premiere Pro and Adobe Lightroom Classic. It finds their projects and catalogs on your machine by itself, and reads them where they sit."
       }
     },
     {
@@ -159,15 +159,15 @@ footer.site nav a:hover{color:var(--green)}
       "name": "Does it relink the media for me?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, deliberately. Relinking means writing inside your working catalogue or project, and a mistake there is expensive in a way that is hard to undo. NanoTracker tells you which drive to plug in and the exact path to point at; the relink you do in your own program, where you can see what is happening."
+        "text": "No, deliberately. Relinking means writing inside your working catalog or project, and a mistake there is expensive in a way that is hard to undo. NanoTracker tells you which drive to plug in and the exact path to point at; the relink you do in your own program, where you can see what is happening."
       }
     },
     {
       "@type": "Question",
-      "name": "What if I moved the folder after creating the catalogue?",
+      "name": "What if I moved the folder after creating the catalog?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Then the catalogue still points at the old path, and most tools just say unknown. NanoTracker says something more useful: this path no longer exists, and names it. You can then ask it to search the whole catalogue for where those folders went, and it gives you the new path to copy."
+        "text": "Then the catalog still points at the old path, and most tools just say unknown. NanoTracker says something more useful: this path no longer exists, and names it. You can then ask it to search the whole catalog for where those folders went, and it gives you the new path to copy."
       }
     },
     {
@@ -175,7 +175,7 @@ footer.site nav a:hover{color:var(--green)}
       "name": "Does it work with projects on drives that are not plugged in?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The project file itself has to be readable, so it lives on a drive you have. The media does not: the answer about where the media lives comes from the catalogue, which remembers drives that are switched off in a drawer."
+        "text": "The project file itself has to be readable, so it lives on a drive you have. The media does not: the answer about where the media lives comes from the catalog, which remembers drives that are switched off in a drawer."
       }
     },
     {
@@ -183,7 +183,7 @@ footer.site nav a:hover{color:var(--green)}
       "name": "Does it change anything in my projects?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reads. It never writes to a project, a catalogue or a media drive."
+        "text": "No. It reads. It never writes to a project, a catalog or a media drive."
       }
     }
   ]
@@ -226,7 +226,7 @@ footer.site nav a:hover{color:var(--green)}
 <section>
   <div class="wrap">
     <h2>The same question, answered in advance</h2>
-    <p class="intro">NanoTracker reads the project &mdash; without opening it &mdash; takes the paths it contains, and matches them against the catalogue of your drives. The answer is a list of drives, each with where it is right now.</p>
+    <p class="intro">NanoTracker reads the project &mdash; without opening it &mdash; takes the paths it contains, and matches them against the catalog of your drives. The answer is a list of drives, each with where it is right now.</p>
 
     <div class="esempio">
       <p class="titolo">project &nbsp;<b>Antonini - Colour</b> &nbsp;&middot;&nbsp; DaVinci Resolve</p>
@@ -273,7 +273,7 @@ footer.site nav a:hover{color:var(--green)}
   <div class="wrap">
     <h2>What it deliberately does <em style="font-style:normal;color:var(--green)">not</em> do</h2>
     <p class="intro">It does not relink the media for you. That is a choice, not a missing feature, and it is worth saying out loud.</p>
-    <p>Relinking means writing inside a working catalogue &mdash; a Lightroom <code style="font-family:var(--mono);font-size:.84rem">.lrcat</code> is a photographer's entire history, and a Resolve project is the job you are being paid for. It is technically possible. It is also the kind of operation where a mistake is discovered weeks later, on somebody else's machine, with no way back.</p>
+    <p>Relinking means writing inside a working catalog &mdash; a Lightroom <code style="font-family:var(--mono);font-size:.84rem">.lrcat</code> is a photographer's entire history, and a Resolve project is the job you are being paid for. It is technically possible. It is also the kind of operation where a mistake is discovered weeks later, on somebody else's machine, with no way back.</p>
     <p><strong>So NanoTracker stops one step earlier, and gives you the two things you actually need:</strong> which drive to plug in, and the exact path to point the program at. The relink you do yourself, in your own program, watching it happen.</p>
     <p class="nota">A tool that offers to do everything is easy to sell and hard to trust. We would rather tell you where the media is and let you do the part that touches your work.</p>
   </div>
@@ -282,7 +282,7 @@ footer.site nav a:hover{color:var(--green)}
 <section>
   <div class="wrap">
     <h2>The awkward case: the folder moved</h2>
-    <p class="intro">Sooner or later you reorganise. The catalogue keeps pointing at the old path, and the media is somewhere else on the same drive &mdash; or on another one entirely.</p>
+    <p class="intro">Sooner or later you reorganise. The catalog keeps pointing at the old path, and the media is somewhere else on the same drive &mdash; or on another one entirely.</p>
 
     <table>
       <thead><tr><th>What most tools say</th><th>What NanoTracker says</th></tr></thead>
@@ -293,12 +293,12 @@ footer.site nav a:hover{color:var(--green)}
         </tr>
         <tr>
           <td>Nothing more</td>
-          <td>You can ask it to go and look: it searches the whole catalogue for folders with that name and gives you <strong>the new path</strong>, ready to copy into the relink dialog.</td>
+          <td>You can ask it to go and look: it searches the whole catalog for folders with that name and gives you <strong>the new path</strong>, ready to copy into the relink dialog.</td>
         </tr>
       </tbody>
     </table>
 
-    <p style="margin-top:22px">That search reads the entire catalogue, so it takes several seconds rather than being instant &mdash; which is exactly why it sits behind a button instead of running on every project, and why it tells you what it is doing while it works.</p>
+    <p style="margin-top:22px">That search reads the entire catalog, so it takes several seconds rather than being instant &mdash; which is exactly why it sits behind a button instead of running on every project, and why it tells you what it is doing while it works.</p>
   </div>
 </section>
 
@@ -308,7 +308,7 @@ footer.site nav a:hover{color:var(--green)}
 
     <details class="q">
       <summary>Which programs does it read?</summary>
-      <div class="a"><p>DaVinci Resolve, Adobe Premiere Pro and Adobe Lightroom Classic. It finds their projects and catalogues on your machine by itself, and reads them where they sit.</p></div>
+      <div class="a"><p>DaVinci Resolve, Adobe Premiere Pro and Adobe Lightroom Classic. It finds their projects and catalogs on your machine by itself, and reads them where they sit.</p></div>
     </details>
 
     <details class="q">
@@ -318,22 +318,22 @@ footer.site nav a:hover{color:var(--green)}
 
     <details class="q">
       <summary>Does it relink the media for me?</summary>
-      <div class="a"><p>No, deliberately. Relinking means writing inside your working catalogue or project, and a mistake there is expensive in a way that is hard to undo. NanoTracker tells you which drive to plug in and the exact path to point at; the relink you do in your own program, where you can see what is happening.</p></div>
+      <div class="a"><p>No, deliberately. Relinking means writing inside your working catalog or project, and a mistake there is expensive in a way that is hard to undo. NanoTracker tells you which drive to plug in and the exact path to point at; the relink you do in your own program, where you can see what is happening.</p></div>
     </details>
 
     <details class="q">
-      <summary>What if I moved the folder after creating the catalogue?</summary>
-      <div class="a"><p>Then the catalogue still points at the old path, and most tools just say unknown. NanoTracker says something more useful: this path no longer exists, and names it. You can then ask it to search the whole catalogue for where those folders went, and it gives you the new path to copy.</p></div>
+      <summary>What if I moved the folder after creating the catalog?</summary>
+      <div class="a"><p>Then the catalog still points at the old path, and most tools just say unknown. NanoTracker says something more useful: this path no longer exists, and names it. You can then ask it to search the whole catalog for where those folders went, and it gives you the new path to copy.</p></div>
     </details>
 
     <details class="q">
       <summary>Does it work with projects on drives that are not plugged in?</summary>
-      <div class="a"><p>The project file itself has to be readable, so it lives on a drive you have. The media does not: the answer about where the media lives comes from the catalogue, which remembers drives that are switched off in a drawer.</p></div>
+      <div class="a"><p>The project file itself has to be readable, so it lives on a drive you have. The media does not: the answer about where the media lives comes from the catalog, which remembers drives that are switched off in a drawer.</p></div>
     </details>
 
     <details class="q">
       <summary>Does it change anything in my projects?</summary>
-      <div class="a"><p>No. It reads. It never writes to a project, a catalogue or a media drive.</p></div>
+      <div class="a"><p>No. It reads. It never writes to a project, a catalog or a media drive.</p></div>
     </details>
   </div>
 </section>

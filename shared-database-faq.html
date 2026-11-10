@@ -7,8 +7,8 @@
 <link rel="alternate" hreflang="it" href="https://nanotracker.pro/it/faq-database-condiviso.html">
 <link rel="alternate" hreflang="en" href="https://nanotracker.pro/shared-database-faq.html">
 <link rel="alternate" hreflang="x-default" href="https://nanotracker.pro/shared-database-faq.html">
-<title>NanoTracker — shared catalogue FAQ</title>
-<meta name="description" content="Short answers to the most common questions about the shared database: what it is, whether you need a NAS, and how to bring across the catalogue you have.">
+<title>NanoTracker — shared catalog FAQ</title>
+<meta name="description" content="Short answers to the most common questions about the shared database: what it is, whether you need a NAS, and how to bring across the catalog you have.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2334D399'/><text x='32' y='44' font-family='monospace' font-size='30' font-weight='bold' text-anchor='middle' fill='%230B0D10'>NT</text></svg>">
 <!-- I font stanno su questo sito: nessun indirizzo IP dei visitatori
      viene mandato a terzi per disegnare il testo. Sono font variabili,
@@ -80,10 +80,10 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is the \"shared catalogue\", and why would I want one?",
+      "name": "What is the \"shared catalog\", and why would I want one?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "NanoTracker keeps a list of what is on your disks. By default that list lives on the computer it is installed on : if there are two of you, each of you only sees the disks they catalogued themselves. With a shared catalogue the list is one single list for the whole studio . Anyone can search for a job and find out which disk it is on — and if that disk is plugged into a colleague's computer, it says so, with the machine's name. If you work on a single computer you do not need this: what you have is fine."
+        "text": "NanoTracker keeps a list of what is on your disks. By default that list lives on the computer it is installed on : if there are two of you, each of you only sees the disks they cataloged themselves. With a shared catalog the list is one single list for the whole studio . Anyone can search for a job and find out which disk it is on — and if that disk is plugged into a colleague's computer, it says so, with the machine's name. If you work on a single computer you do not need this: what you have is fine."
       }
     },
     {
@@ -91,7 +91,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "What is MariaDB? Do I have to install another program?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "MariaDB is the program that acts as the warehouse for the shared catalogue. It sits on something that stays switched on — a NAS or a computer — and everyone else asks it for information over the network. It is free, very widely used, and has no interface: once it is running you never open it again. On your computer you install nothing: NanoTracker simply talks to it. It only goes on the machine acting as the warehouse, once. On a NAS it is a ready-made package, installed with two clicks from the NAS's own store. On Windows it is an ordinary program to download."
+        "text": "MariaDB is the program that acts as the warehouse for the shared catalog. It sits on something that stays switched on — a NAS or a computer — and everyone else asks it for information over the network. It is free, very widely used, and has no interface: once it is running you never open it again. On your computer you install nothing: NanoTracker simply talks to it. It only goes on the machine acting as the warehouse, once. On a NAS it is a ready-made package, installed with two clicks from the NAS's own store. On Windows it is an ordinary program to download."
       }
     },
     {
@@ -99,7 +99,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "Do I really need a NAS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. What you need is something that stays switched on while the others are working, and a Windows computer in the studio will do perfectly well. If that computer is off, the others cannot see the shared catalogue (but they carry on working — see below). A NAS is the most common choice because it uses little power and is always on, not because it is required."
+        "text": "No. What you need is something that stays switched on while the others are working, and a Windows computer in the studio will do perfectly well. If that computer is off, the others cannot see the shared catalog (but they carry on working — see below). A NAS is the most common choice because it uses little power and is always on, not because it is required."
       }
     },
     {
@@ -107,7 +107,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "Do my files and photos end up on the NAS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. NanoTracker copies no files at all. The catalogue holds only the names : what the folders are called, where they are, how big they are and when they were last changed. Your material stays where it is, on your disks. That is why a catalogue covering dozens of disks takes only a few megabytes."
+        "text": "No. NanoTracker copies no files at all. The catalog holds only the names : what the folders are called, where they are, how big they are and when they were last changed. Your material stays where it is, on your disks. That is why a catalog covering dozens of disks takes only a few megabytes."
       }
     },
     {
@@ -115,7 +115,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "Do I need an internet connection?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The shared catalogue works over your studio network : the computers and the NAS need to see each other, they do not need to reach the internet. From outside the studio, on a laptop, the shared catalogue is not reachable (unless you already have a company VPN set up)."
+        "text": "No. The shared catalog works over your studio network : the computers and the NAS need to see each other, they do not need to reach the internet. From outside the studio, on a laptop, the shared catalog is not reachable (unless you already have a company VPN set up)."
       }
     },
     {
@@ -123,15 +123,15 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "A colleague is on a Mac and I am on Windows. Does it still work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The same catalogue is used from both sides. Windows and macOS identify disks differently, so the same physical disk can end up catalogued by both: NanoTracker notices and shows it as a single entry , noting underneath which computers have seen it."
+        "text": "Yes. The same catalog is used from both sides. Windows and macOS identify disks differently, so the same physical disk can end up cataloged by both: NanoTracker notices and shows it as a single entry , noting underneath which computers have seen it."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I create a shared catalogue?",
+      "name": "How do I create a shared catalog?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends where you want it, and those are three different routes. The step-by-step guide opens with exactly that question and then shows you only the steps for your situation: on a NAS, on a computer, or connecting to one that already exists. In short: you install MariaDB on whatever will act as the warehouse (that part is manual — it is its own package), and then NanoTracker does all the rest — it creates the catalogue, the user and the permissions by itself. Settings → Catalogue → «Shared with the studio»"
+        "text": "It depends where you want it, and those are three different routes. The step-by-step guide opens with exactly that question and then shows you only the steps for your situation: on a NAS, on a computer, or connecting to one that already exists. In short: you install MariaDB on whatever will act as the warehouse (that part is manual — it is its own package), and then NanoTracker does all the rest — it creates the catalog, the user and the permissions by itself. Settings → Catalog → «Shared with the studio»"
       }
     },
     {
@@ -155,7 +155,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "How do I connect the other computers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If the NAS is on your own network, all you need is the catalogue password: NanoTracker finds the address by itself. On every other computer: Settings → Catalogue → «Shared with the studio» → «Connect to the studio catalogue». If the NAS is on another network you also need the address, the port, the catalogue name and the user: whoever created it copies them all at once with \"Details to connect another computer\"."
+        "text": "If the NAS is on your own network, all you need is the catalog password: NanoTracker finds the address by itself. On every other computer: Settings → Catalog → «Shared with the studio» → «Connect to the studio catalog». If the NAS is on another network you also need the address, the port, the catalog name and the user: whoever created it copies them all at once with \"Details to connect another computer\"."
       }
     },
     {
@@ -163,15 +163,15 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "I have used NanoTracker on my own for months. Do I lose everything?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The catalogue on your computer stays where it is, and NanoTracker can copy it into the shared one. You do not have to plug in or rescan a single disk. Settings → Catalogue → «Copy here the disks cataloged on this computer»"
+        "text": "No. The catalog on your computer stays where it is, and NanoTracker can copy it into the shared one. You do not have to plug in or rescan a single disk. Settings → Catalog → «Copy here the disks cataloged on this computer»"
       }
     },
     {
       "@type": "Question",
-      "name": "How do I copy my catalogue into the shared one?",
+      "name": "How do I copy my catalog into the shared one?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Open Settings → Catalogue: if you have already cataloged disks on this computer, \"Copy here the disks cataloged on this computer\" appears . Choose the direction: From my computer to the shared catalogue . Press \"See what will be copied\" . Nothing is copied yet: it tells you how many folders would be added, how many updated, and how many are already identical. A list of disks appears with tick boxes. Leave them all ticked, or untick the ones you do not want to bring across. Press \"Copy\" and wait for the confirmation. Step 3 is there on purpose: with a studio catalogue nobody should press a button without first knowing how many rows will move. It costs one second."
+        "text": "Open Settings → Catalog: if you have already cataloged disks on this computer, \"Copy here the disks cataloged on this computer\" appears . Choose the direction: From my computer to the shared catalog . Press \"See what will be copied\" . Nothing is copied yet: it tells you how many folders would be added, how many updated, and how many are already identical. A list of disks appears with tick boxes. Leave them all ticked, or untick the ones you do not want to bring across. Press \"Copy\" and wait for the confirmation. Step 3 is there on purpose: with a studio catalog nobody should press a button without first knowing how many rows will move. It costs one second."
       }
     },
     {
@@ -179,7 +179,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "Does the copy delete anything?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Never. The copy only knows how to add and update. If a folder exists at the destination but not at the source, it stays exactly where it is. That is deliberate: if something is missing from one side, it almost always means that computer never catalogued that disk — not that the folder is gone."
+        "text": "Never. The copy only knows how to add and update. If a folder exists at the destination but not at the source, it stays exactly where it is. That is deliberate: if something is missing from one side, it almost always means that computer never cataloged that disk — not that the folder is gone."
       }
     },
     {
@@ -192,10 +192,10 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
     },
     {
       "@type": "Question",
-      "name": "What if the same disk is already catalogued on both sides?",
+      "name": "What if the same disk is already cataloged on both sides?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "That is the normal case, and it is handled: the two catalogues merge , they do not duplicate. NanoTracker recognises the same physical disk even if it has been renamed or reformatted. For folders present on both sides, the more recent version wins : an older one never overwrites a newer one."
+        "text": "That is the normal case, and it is handled: the two catalogs merge , they do not duplicate. NanoTracker recognises the same physical disk even if it has been renamed or reformatted. For folders present on both sides, the more recent version wins : an older one never overwrites a newer one."
       }
     },
     {
@@ -208,10 +208,10 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
     },
     {
       "@type": "Question",
-      "name": "How do I know which catalogue I am using right now?",
+      "name": "How do I know which catalog I am using right now?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The bottom left of the NanoTracker window always says whether you are working on this computer's catalogue or on the shared one, and whether the shared one is unreachable. In Settings → Catalogue the green dot marks the active one."
+        "text": "The bottom left of the NanoTracker window always says whether you are working on this computer's catalog or on the shared one, and whether the shared one is unreachable. In Settings → Catalog the green dot marks the active one."
       }
     },
     {
@@ -219,7 +219,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
       "name": "The NAS is off, or the network dropped. Do I lose work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. If the shared catalogue stops answering, NanoTracker switches by itself to the one on your computer and carries on. When the shared one becomes reachable again it goes back to it on its own and brings the disks touched in the meantime up to date. There is nothing to do, and nothing to remember."
+        "text": "No. If the shared catalog stops answering, NanoTracker switches by itself to the one on your computer and carries on. When the shared one becomes reachable again it goes back to it on its own and brings the disks touched in the meantime up to date. There is nothing to do, and nothing to remember."
       }
     },
     {
@@ -240,10 +240,10 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
     },
     {
       "@type": "Question",
-      "name": "Can I go back to the catalogue on my own computer?",
+      "name": "Can I go back to the catalog on my own computer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, at any time, from Settings → Catalogue → «Only on this computer» . Your computer's catalogue is never deleted when you move to the shared one: it is always there."
+        "text": "Yes, at any time, from Settings → Catalog → «Only on this computer» . Your computer's catalog is never deleted when you move to the shared one: it is always there."
       }
     }
   ]
@@ -254,7 +254,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
 <div class="wrap">
 
 <span class="badge">NanoTracker</span>
-<h1>Shared catalogue — frequently asked questions</h1>
+<h1>Shared catalog — frequently asked questions</h1>
 <p class="lede">Short answers. For the actual steps there is the
 <a href="/en/nas-guide.html">step-by-step guide</a>, which walks you through whichever
 situation you are in.</p>
@@ -263,12 +263,12 @@ situation you are in.</p>
 <h2>The basics</h2>
 
 <details class="q">
-  <summary>What is the "shared catalogue", and why would I want one?</summary>
+  <summary>What is the "shared catalog", and why would I want one?</summary>
   <div class="a">
     <p>NanoTracker keeps a list of what is on your disks. By default that list lives
     <strong>on the computer it is installed on</strong>: if there are two of you, each of you
-    only sees the disks they catalogued themselves.</p>
-    <p>With a shared catalogue the list is <strong>one single list for the whole studio</strong>.
+    only sees the disks they cataloged themselves.</p>
+    <p>With a shared catalog the list is <strong>one single list for the whole studio</strong>.
     Anyone can search for a job and find out which disk it is on — and if that disk is
     plugged into a colleague's computer, it says so, with the machine's name.</p>
     <p>If you work on a single computer you do not need this: what you have is fine.</p>
@@ -278,7 +278,7 @@ situation you are in.</p>
 <details class="q">
   <summary>What is MariaDB? Do I have to install another program?</summary>
   <div class="a">
-    <p>MariaDB is the <strong>program that acts as the warehouse</strong> for the shared catalogue.
+    <p>MariaDB is the <strong>program that acts as the warehouse</strong> for the shared catalog.
     It sits on something that stays switched on — a NAS or a computer — and everyone else
     asks it for information over the network. It is free, very widely used, and has no
     interface: once it is running you never open it again.</p>
@@ -294,7 +294,7 @@ situation you are in.</p>
   <div class="a">
     <p>No. What you need is something that <strong>stays switched on</strong> while the others
     are working, and a Windows computer in the studio will do perfectly well. If that
-    computer is off, the others cannot see the shared catalogue (but they carry on
+    computer is off, the others cannot see the shared catalog (but they carry on
     working — see below).</p>
     <p>A NAS is the most common choice because it uses little power and is always on, not
     because it is required.</p>
@@ -304,19 +304,19 @@ situation you are in.</p>
 <details class="q">
   <summary>Do my files and photos end up on the NAS?</summary>
   <div class="a">
-    <p><strong>No.</strong> NanoTracker copies no files at all. The catalogue holds only the
+    <p><strong>No.</strong> NanoTracker copies no files at all. The catalog holds only the
     <strong>names</strong>: what the folders are called, where they are, how big they are and
     when they were last changed. Your material stays where it is, on your disks.</p>
-    <p>That is why a catalogue covering dozens of disks takes only a few megabytes.</p>
+    <p>That is why a catalog covering dozens of disks takes only a few megabytes.</p>
   </div>
 </details>
 
 <details class="q">
   <summary>Do I need an internet connection?</summary>
   <div class="a">
-    <p>No. The shared catalogue works over your <strong>studio network</strong>: the computers
+    <p>No. The shared catalog works over your <strong>studio network</strong>: the computers
     and the NAS need to see each other, they do not need to reach the internet. From
-    outside the studio, on a laptop, the shared catalogue is not reachable (unless you
+    outside the studio, on a laptop, the shared catalog is not reachable (unless you
     already have a company VPN set up).</p>
   </div>
 </details>
@@ -324,18 +324,18 @@ situation you are in.</p>
 <details class="q">
   <summary>A colleague is on a Mac and I am on Windows. Does it still work?</summary>
   <div class="a">
-    <p>Yes. The same catalogue is used from both sides.</p>
+    <p>Yes. The same catalog is used from both sides.</p>
     <p>Windows and macOS identify disks differently, so the same physical disk can end up
-    catalogued by both: NanoTracker notices and shows it as <strong>a single entry</strong>,
+    cataloged by both: NanoTracker notices and shows it as <strong>a single entry</strong>,
     noting underneath which computers have seen it.</p>
   </div>
 </details>
 
 <!-- ══════════ CREATING AND CONNECTING ══════════ -->
-<h2>Creating the shared catalogue and connecting to it</h2>
+<h2>Creating the shared catalog and connecting to it</h2>
 
 <details class="q">
-  <summary>How do I create a shared catalogue?</summary>
+  <summary>How do I create a shared catalog?</summary>
   <div class="a">
     <p>It depends where you want it, and those are three different routes. The
     <a href="/en/nas-guide.html">step-by-step guide</a> opens with exactly that question and
@@ -343,8 +343,8 @@ situation you are in.</p>
     or connecting to one that already exists.</p>
     <p>In short: you install MariaDB on whatever will act as the warehouse (that part is
     manual — it is its own package), and then <strong>NanoTracker does all the rest</strong> —
-    it creates the catalogue, the user and the permissions by itself.</p>
-    <p class="via">Settings → Catalogue → «Shared with the studio»</p>
+    it creates the catalog, the user and the permissions by itself.</p>
+    <p class="via">Settings → Catalog → «Shared with the studio»</p>
   </div>
 </details>
 
@@ -356,7 +356,7 @@ situation you are in.</p>
     devices: the <a href="/en/nas-guide.html">guide</a> has a dedicated box with four ways to
     find it, and the same for everything else it asks you for.</p>
     <p>The port is almost always <code>3306</code> and you can leave it alone. You usually do not need to know them: pressing
-    <strong>«Connect to the studio catalogue»</strong> makes NanoTracker look for the NAS by
+    <strong>«Connect to the studio catalog»</strong> makes NanoTracker look for the NAS by
     itself. If it does not find it, at the bottom there is <strong>«Is the NAS on another
     network? Enter the address by hand»</strong>, and there the <strong>"Check NAS"</strong>
     button tries the address and tells you whether the
@@ -378,36 +378,36 @@ situation you are in.</p>
   <summary>How do I connect the other computers?</summary>
   <div class="a">
     <p>If the NAS is on your own network, all you need is the
-    <strong>catalogue password</strong>: NanoTracker finds the address by itself. On every
+    <strong>catalog password</strong>: NanoTracker finds the address by itself. On every
     other computer:</p>
-    <p class="via">Settings → Catalogue → «Shared with the studio» → «Connect to the studio catalogue»</p>
-    <p>If the NAS is on another network you also need the address, the port, the catalogue
+    <p class="via">Settings → Catalog → «Shared with the studio» → «Connect to the studio catalog»</p>
+    <p>If the NAS is on another network you also need the address, the port, the catalog
     name and the user: whoever created it copies them all at once with
     <strong>«Details to connect another computer»</strong>.</p>
   </div>
 </details>
 
-<!-- ══════════ THE CATALOGUE YOU ALREADY HAVE ══════════ -->
-<h2>The catalogue you already have</h2>
+<!-- ══════════ THE CATALOG YOU ALREADY HAVE ══════════ -->
+<h2>The catalog you already have</h2>
 
 <details class="q">
   <summary>I have used NanoTracker on my own for months. Do I lose everything?</summary>
   <div class="a">
-    <p><strong>No.</strong> The catalogue on your computer stays where it is, and NanoTracker
+    <p><strong>No.</strong> The catalog on your computer stays where it is, and NanoTracker
     can <strong>copy it</strong> into the shared one. You do not have to plug in or rescan a
     single disk.</p>
-    <p class="via">Settings → Catalogue → «Copy here the disks cataloged on this computer»</p>
+    <p class="via">Settings → Catalog → «Copy here the disks cataloged on this computer»</p>
   </div>
 </details>
 
 <details class="q">
-  <summary>How do I copy my catalogue into the shared one?</summary>
+  <summary>How do I copy my catalog into the shared one?</summary>
   <div class="a">
     <ol>
-      <li>Open <strong>Settings → Catalogue:</strong> if you have already cataloged disks on
+      <li>Open <strong>Settings → Catalog:</strong> if you have already cataloged disks on
       this computer, <strong>"Copy here the disks cataloged on this computer"</strong>
       appears.</li>
-      <li>Choose the direction: <em>From my computer to the shared catalogue</em>.</li>
+      <li>Choose the direction: <em>From my computer to the shared catalog</em>.</li>
       <li>Press <strong>"See what will be copied"</strong>. Nothing is copied yet: it tells
       you how many folders would be added, how many updated, and how many are already
       identical.</li>
@@ -415,7 +415,7 @@ situation you are in.</p>
       ones you do not want to bring across.</li>
       <li>Press <strong>"Copy"</strong> and wait for the confirmation.</li>
     </ol>
-    <div class="chiave"><p>Step 3 is there on purpose: with a studio catalogue nobody
+    <div class="chiave"><p>Step 3 is there on purpose: with a studio catalog nobody
     should press a button without first knowing how many rows will move. It costs one
     second.</p></div>
   </div>
@@ -427,7 +427,7 @@ situation you are in.</p>
     <p><strong>Never.</strong> The copy only knows how to add and update. If a folder exists at
     the destination but not at the source, it stays exactly where it is.</p>
     <p>That is deliberate: if something is missing from one side, it almost always means
-    <em>that</em> computer never catalogued <em>that</em> disk — not that the folder is gone.</p>
+    <em>that</em> computer never cataloged <em>that</em> disk — not that the folder is gone.</p>
   </div>
 </details>
 
@@ -440,9 +440,9 @@ situation you are in.</p>
 </details>
 
 <details class="q">
-  <summary>What if the same disk is already catalogued on both sides?</summary>
+  <summary>What if the same disk is already cataloged on both sides?</summary>
   <div class="a">
-    <p>That is the normal case, and it is handled: the two catalogues <strong>merge</strong>,
+    <p>That is the normal case, and it is handled: the two catalogs <strong>merge</strong>,
     they do not duplicate. NanoTracker recognises the same physical disk even if it has
     been renamed or reformatted.</p>
     <p>For folders present on both sides, the <strong>more recent version wins</strong>: an older
@@ -463,10 +463,10 @@ situation you are in.</p>
 <h2>When something goes wrong</h2>
 
 <details class="q">
-  <summary>How do I know which catalogue I am using right now?</summary>
+  <summary>How do I know which catalog I am using right now?</summary>
   <div class="a">
     <p>The bottom left of the NanoTracker window always says whether you are working on this
-    computer's catalogue or on the shared one, and whether the shared one is unreachable. In <strong>Settings → Catalogue</strong> the green dot marks the active
+    computer's catalog or on the shared one, and whether the shared one is unreachable. In <strong>Settings → Catalog</strong> the green dot marks the active
     one.</p>
   </div>
 </details>
@@ -474,7 +474,7 @@ situation you are in.</p>
 <details class="q">
   <summary>The NAS is off, or the network dropped. Do I lose work?</summary>
   <div class="a">
-    <p>No. If the shared catalogue stops answering, NanoTracker <strong>switches by
+    <p>No. If the shared catalog stops answering, NanoTracker <strong>switches by
     itself</strong> to the one on your computer and carries on. When the shared one becomes
     reachable again it goes back to it on its own and brings the disks touched in the
     meantime up to date.</p>
@@ -509,10 +509,10 @@ situation you are in.</p>
 </details>
 
 <details class="q">
-  <summary>Can I go back to the catalogue on my own computer?</summary>
+  <summary>Can I go back to the catalog on my own computer?</summary>
   <div class="a">
-    <p>Yes, at any time, from <strong>Settings → Catalogue → «Only on this computer»</strong>. Your computer's
-    catalogue is never deleted when you move to the shared one: it is always there.</p>
+    <p>Yes, at any time, from <strong>Settings → Catalog → «Only on this computer»</strong>. Your computer's
+    catalog is never deleted when you move to the shared one: it is always there.</p>
   </div>
 </details>
 
