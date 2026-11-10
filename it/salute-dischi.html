@@ -14,6 +14,18 @@
 <style>
 @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url(/fonts/IBMPlexSans-var-latin.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/JetBrainsMono-var-latin.woff2) format('woff2')}
+
+/* Selettore del sistema sulle schermate. Sta solo qui: e- l-unica pagina dove
+   le due piattaforme mostrano cose diverse (su macOS la salute si legge solo
+   dai dischi interni). */
+.piattaforme{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;padding:4px;margin:0 0 4px}
+.piattaforme .pf{font:inherit;font-size:.82rem;color:var(--text-mid);background:none;border:0;
+  border-radius:999px;padding:6px 15px;cursor:pointer}
+.piattaforme .pf:hover{color:var(--text)}
+.piattaforme .pf[aria-pressed="true"]{background:var(--green);color:var(--on-green);font-weight:600}
+.piattaforme .pf:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.nota-pf{font-size:.84rem;color:var(--text-mid);margin:8px 0 0}
 </style>
 
 <meta property="og:type" content="article">
@@ -294,8 +306,16 @@ footer.site nav a:hover{color:var(--green)}
     <h2>Come lo vedi</h2>
     <p class="intro">Una frase in italiano, e i numeri sotto per chi li vuole. Niente sigle in faccia.</p>
 
+    <div class="piattaforme" role="group" aria-label="Scegli il sistema" hidden>
+      <button type="button" class="pf" data-pf="win" aria-pressed="true">Windows</button>
+      <button type="button" class="pf" data-pf="mac" aria-pressed="false">macOS</button>
+    </div>
+    <p class="nota-pf" data-pf="mac" hidden>Su macOS NanoTracker legge la salute solo dai <b>dischi interni</b>: attraverso i collegamenti USB il sistema non lascia passare quelle domande, quindi un disco esterno risulta &laquo;Non verificabile&raquo;. E l&rsquo;esame del disco, qui sotto, su macOS non c&rsquo;&egrave;.</p>
     <img src="/img/it/salute-schede.png" width="2800" height="1750"
+         data-win="/img/it/salute-schede.png" data-mac="/img/it-mac/salute-scheda.png"
+         data-alt-mac="Le schede dei dischi in NanoTracker su macOS: un disco interno &laquo;In salute&raquo; accanto a un disco USB &laquo;Non verificabile&raquo;"
          alt="Le schede dei dischi in NanoTracker: su ognuna il giudizio sulla salute, con &laquo;Da tenere d&rsquo;occhio&raquo; in arancione su un disco e &laquo;In salute&raquo; sugli altri"
+         data-alt-win="Le schede dei dischi in NanoTracker: su ognuna il giudizio sulla salute, con &laquo;Da tenere d&rsquo;occhio&raquo; in arancione su un disco e &laquo;In salute&raquo; sugli altri"
          loading="lazy" decoding="async"
          style="width:100%;height:auto;border-radius:12px;display:block;margin:0 0 10px">
     <p class="didascalia">Il giudizio si legge sulla scheda di ogni disco, senza aprire niente.</p>
@@ -308,7 +328,10 @@ footer.site nav a:hover{color:var(--green)}
     </div>
 
     <img src="/img/it/salute-pannello-attenzione.png" width="2800" height="1750"
+         data-win="/img/it/salute-pannello-attenzione.png" data-mac="/img/it-mac/salute-pannello.png"
+         data-alt-mac="Il pannello della salute in NanoTracker su macOS, su un disco interno: il verdetto con il motivo e i dettagli tecnici"
          alt="Il pannello della salute in NanoTracker: il verdetto &laquo;Da tenere d&rsquo;occhio&raquo; con il motivo, l&rsquo;esame del disco con la durata dichiarata dal disco stesso, e i dettagli tecnici aperti"
+         data-alt-win="Il pannello della salute in NanoTracker: il verdetto &laquo;Da tenere d&rsquo;occhio&raquo; con il motivo, l&rsquo;esame del disco con la durata dichiarata dal disco stesso, e i dettagli tecnici aperti"
          loading="lazy" decoding="async"
          style="width:100%;height:auto;border-radius:12px;display:block;margin:0 0 10px">
     <p class="didascalia">E aprendola, il pannello: il motivo del giudizio, l&rsquo;esame del disco e i dettagli tecnici.</p>
@@ -439,5 +462,43 @@ footer.site nav a:hover{color:var(--green)}
 </footer>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c49dc1dda10948f59561e98eba162800"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+/* Il selettore scambia le due schermate. Il pulsante macOS compare solo se
+   l'immagine del Mac si carica davvero: finche' non c'e', il comando non
+   esiste, invece di portare a un buco. */
+(function () {
+  var gruppo = document.querySelector('.piattaforme');
+  if (!gruppo) return;
+  var figure = document.querySelectorAll('img[data-mac]');
+  var bottoneMac = gruppo.querySelector('[data-pf="mac"]');
+  var notaMac = document.querySelector('.nota-pf[data-pf="mac"]');
+  if (!figure.length || !bottoneMac) return;
+
+  function mostra(quale) {
+    for (var i = 0; i < figure.length; i++) {
+      var f = figure[i];
+      f.src = f.getAttribute('data-' + quale);
+      f.alt = f.getAttribute('data-alt-' + quale) || f.alt;
+    }
+    var b = gruppo.querySelectorAll('.pf');
+    for (var j = 0; j < b.length; j++) {
+      b[j].setAttribute('aria-pressed', String(b[j].getAttribute('data-pf') === quale));
+    }
+    if (notaMac) notaMac.hidden = (quale !== 'mac');
+  }
+
+  /* c'e' davvero, l'immagine del Mac? */
+  var prova = new Image();
+  prova.onload = function () {
+    gruppo.hidden = false;
+    var b = gruppo.querySelectorAll('.pf');
+    for (var k = 0; k < b.length; k++) {
+      b[k].addEventListener('click', function () { mostra(this.getAttribute('data-pf')); });
+    }
+  };
+  prova.onerror = function () { gruppo.hidden = true; };
+  prova.src = figure[0].getAttribute('data-mac');
+})();
+</script>
 </body>
 </html>
