@@ -347,6 +347,18 @@ footer.site nav a:hover{color:var(--green)}
 
 <section>
   <div class="wrap">
+    <h2>Asking the drive to re-read itself</h2>
+    <p class="intro">The counters tell you what has happened so far. If you want to know what the surface is like <em>right now</em>, you can ask the drive to re-read it on its own: the drive runs the check, not NanoTracker, and it is the closest thing to a real inspection you can do without opening it.</p>
+    <p>There are two, because the drive offers two. The <strong>short</strong> one takes a couple of minutes and looks at the parts that matter. The <strong>full</strong> one reads the whole surface: on a large drive that means hours &mdash; around two and a half on a 1&nbsp;TB SSD, eight to fourteen on a 4 or 8&nbsp;TB drive. We do not estimate that time: the drive declares it, and the panel shows it to you <em>before</em> you choose.</p>
+    <p>You keep working in the meantime. The drive slows down a little; it does not stop. And the progress is not something we keep: it lives inside the drive, so you can close NanoTracker and find the check where you left it when you open it again.</p>
+    <p>At the end the result is one of two: <strong>passed</strong>, or <strong>not passed</strong> &mdash; and in that case the drive also says where on the surface it stopped.</p>
+    <p>It works on SATA drives, spinning and solid state, including many of those inside a USB enclosure. Not on NVMe drives, and some enclosures do not pass the command through: when that happens the panel says so, rather than pretending. The surface check is available <strong>on Windows</strong>.</p>
+    <p class="tecnico">For those who want the names: these are the S.M.A.R.T. short and extended self-tests, the same ones drives have run on request for thirty years.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <h2>One more thing: the real model</h2>
     <p class="intro">Windows usually reports the name of the <em>enclosure</em>, not of the drive inside it. So the drive in your drawer is listed as something like <code style="font-family:var(--mono);font-size:.86rem">ASMT ASM1156-PM</code> &mdash; which is a chip, and useless if you ever want to buy the same drive again.</p>
     <p>NanoTracker asks the drive itself, and shows you both: the model, the firmware, and the box it is sitting in. When you go looking for a replacement, that is the line that matters.</p>
