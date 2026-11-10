@@ -22,6 +22,8 @@
 <meta property="og:url" content="https://nanotracker.pro/disk-health.html">
 <meta property="og:title" content="Hard drive health: which S.M.A.R.T. numbers actually matter">
 <meta property="og:description" content="Which three counters actually matter, which frightening numbers mean nothing, and how NanoTracker reads them in plain English.">
+<meta property="og:image" content="https://nanotracker.pro/img/en/salute-pannello-attenzione.png">
+<meta name="twitter:image" content="https://nanotracker.pro/img/en/salute-pannello-attenzione.png">
 
 <style>
 :root{
@@ -292,18 +294,10 @@ footer.site nav a:hover{color:var(--green)}
     <h2>What you actually see</h2>
     <p class="intro">One sentence in plain English, and the numbers underneath for whoever wants them. No acronyms in your face.</p>
 
-    <div class="pannello">
-      <p class="nome">Archive 2019</p>
-      <span class="pastiglia giallo">Keep an eye on it</span>
-      <p class="frase">It has been running for 60,847 hours &mdash; about seven years powered on.</p>
-      <p class="spiega">No reallocated sectors: it is working fine. But it is an old drive, and an old drive is not the place to keep the only copy of anything.</p>
-      <dl class="numeri">
-        <div><dt>Reallocated sectors</dt><dd>0 &middot; 0 &middot; 0</dd></div>
-        <div><dt>Power-on hours</dt><dd>60,847</dd></div>
-        <div><dt>Cable errors</dt><dd>3</dd></div>
-        <div><dt>Temperature</dt><dd>38 &deg;C</dd></div>
-      </dl>
-    </div>
+    <img src="/img/en/salute-pannello-attenzione.png" width="2800" height="1750"
+         alt="The health panel in NanoTracker: the &ldquo;Keep an eye on it&rdquo; verdict with its reason, the disk self-test with the duration the drive itself declares, and the technical details open"
+         loading="lazy" decoding="async"
+         style="width:100%;height:auto;border-radius:12px;display:block;margin:0 0 10px">
     <p class="didascalia">The health panel, with the technical detail opened.</p>
 
     <div class="stati">
@@ -312,6 +306,11 @@ footer.site nav a:hover{color:var(--green)}
       <div class="stato"><b>Problems found</b><span>The counters show something wrong, or are getting worse.</span></div>
       <div class="stato"><b>Cannot be checked</b><span>The drive would not answer. We say so, rather than guess.</span></div>
     </div>
+    <img src="/img/en/salute-schede.png" width="2800" height="1750"
+         alt="Disk cards in NanoTracker: each one carries its health verdict, with &ldquo;Keep an eye on it&rdquo; in amber on one disk and &ldquo;Healthy&rdquo; on the others"
+         loading="lazy" decoding="async"
+         style="width:100%;height:auto;border-radius:12px;display:block;margin:0 0 10px">
+    <p class="didascalia">The verdict is on every disk card, without opening anything.</p>
   </div>
 </section>
 
@@ -347,9 +346,9 @@ footer.site nav a:hover{color:var(--green)}
 
 <section>
   <div class="wrap">
-    <h2>Asking the drive to re-read itself</h2>
+    <h2>Disk self-test: asking it to re-read itself</h2>
     <p class="intro">The counters tell you what has happened so far. If you want to know what the surface is like <em>right now</em>, you can ask the drive to re-read it on its own: the drive runs the check, not NanoTracker, and it is the closest thing to a real inspection you can do without opening it.</p>
-    <p>There are two, because the drive offers two. The <strong>short</strong> one takes a couple of minutes and looks at the parts that matter. The <strong>full</strong> one reads the whole surface: on a large drive that means hours &mdash; around two and a half on a 1&nbsp;TB SSD, eight to fourteen on a 4 or 8&nbsp;TB drive. We do not estimate that time: the drive declares it, and the panel shows it to you <em>before</em> you choose.</p>
+    <p>There are two, because the drive offers two. <strong>Quick check</strong> takes a minute and looks at the electronics, the heads and a sample of the surface. <strong>Full surface read</strong> re-reads every sector: on a large drive that means hours &mdash; around two and a half on a 1&nbsp;TB SSD, eight to fourteen on a 4 or 8&nbsp;TB drive. We do not estimate that time: the drive declares it, and the panel shows it to you <em>before</em> you choose.</p>
     <p>You keep working in the meantime. The drive slows down a little; it does not stop. And the progress is not something we keep: it lives inside the drive, so you can close NanoTracker and find the check where you left it when you open it again.</p>
     <p>At the end the result is one of two: <strong>passed</strong>, or <strong>not passed</strong> &mdash; and in that case the drive also says where on the surface it stopped.</p>
     <p>It works on SATA drives, spinning and solid state, including many of those inside a USB enclosure. Not on NVMe drives, and some enclosures do not pass the command through: when that happens the panel says so, rather than pretending. The surface check is available <strong>on Windows</strong>.</p>
