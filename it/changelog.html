@@ -291,7 +291,13 @@
   function md(src) {
     var lines = String(src || '').replace(/\r/g, '').split('\n');
     var out = [], inList = false, para = [];
-    function closeList() { if (inList) { out.push('</ul>'); inList = false; } }
+    var voceGrezza = null;   // testo grezzo dell'ultima voce di elenco
+    function closeList() { if (inList) { out.push('</ul>'); inList = false; } voceGrezza = null; }
+    // Il markup di una voce sta qui e in nessun altro posto: due copie
+    // dello stesso HTML prima o poi divergono.
+    function voceLi(testo) {
+      return '<li class="flex items-start gap-2"><span class="text-nanoGreen mt-0.5">&#9679;</span><span>' + inline(testo) + '</span></li>';
+    }
     // Le righe consecutive fanno UN paragrafo: senza unirle, un **grassetto**
     // che va a capo resta visibile come asterischi e il testo si spezza.
     function flushPara() {
@@ -317,12 +323,17 @@
       if ((m = l.match(/^\s*[-*]\s+(.*)$/))) {
         flushPara();
         if (!inList) { out.push('<ul class="text-nanoText text-sm space-y-2 mb-3">'); inList = true; }
-        out.push('<li class="flex items-start gap-2"><span class="text-nanoGreen mt-0.5">&#9679;</span><span>' + inline(m[1]) + '</span></li>');
+        voceGrezza = m[1];
+        out.push(voceLi(voceGrezza));
         continue;
       }
-      // riga di continuazione di un elenco puntato: appendila all'ultima voce
-      if (inList && /^\s{2,}\S/.test(l)) {
-        out[out.length - 1] = out[out.length - 1].replace(/<\/span><\/li>$/, ' ' + inline(l.trim()) + '</span></li>');
+      // Riga di continuazione di un elenco: si uniscono i testi GREZZI e si
+      // rigenera la voce intera. Appendendo l'HTML gia' reso, un
+      // **grassetto** che va a capo resterebbe a video come asterischi:
+      // succedeva davvero nelle note di mac-v1.8.3.
+      if (inList && voceGrezza !== null && /^\s{2,}\S/.test(l)) {
+        voceGrezza += ' ' + l.trim();
+        out[out.length - 1] = voceLi(voceGrezza);
         continue;
       }
       closeList();
