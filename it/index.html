@@ -449,6 +449,12 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
   }
   .caret { visibility: visible; }
 }
+
+/* La vista d'insieme va a tutta larghezza: a meta' larghezza i numeri e le
+   pastiglie delle schede non si leggono piu', e sono il motivo per cui la si
+   mostra. */
+.shot { width: 100%; height: auto; display: block; border-radius: 12px;
+        border: 1px solid var(--line-soft); }
 </style>
 
 <style>
@@ -679,6 +685,20 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
 </section>
 
 <!-- ── funzionalità ──────────────────────────────────────────── -->
+
+<!-- ── la vista d'insieme: com'è fatto il programma ──────── -->
+<section class="band band-rule" id="vista-dischi">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>Tutti i tuoi dischi in una schermata</h2>
+      <p>Quelli collegati e quelli chiusi in un cassetto, con lo spazio che resta, quante cartelle contengono e come sta ciascuno. Senza aprire niente.</p>
+    </div>
+    <img src="/img/it/salute-schede.png" width="2800" height="1750"
+         alt="La pagina I Miei Dischi di NanoTracker: le schede dei dischi collegati con spazio libero, numero di cartelle e stato di salute, e sotto quelli non collegati"
+         loading="lazy" decoding="async" class="shot">
+  </div>
+</section>
+
 <section class="band" id="come-funziona">
   <div class="wrap">
     <div class="band-head">
