@@ -1164,7 +1164,6 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
      I valori hardcoded nell'HTML restano come FALLBACK se l'API non risponde. -->
 <script>
 (function () {
-  var REPO = 'DanDim1/NanoTracker';
   var CACHE_KEY = 'nt_releases_cache_v1';
   var CACHE_TTL = 30 * 60 * 1000;
   function fmtSize(b){ if(!b) return ''; var mb=b/1048576; return mb>=1 ? Math.round(mb)+' MB' : Math.round(b/1024)+' KB'; }
@@ -1200,7 +1199,7 @@ h2 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -.025em; margi
     applyRelease('Mac', latest.mac);
   }
   try { var c=JSON.parse(sessionStorage.getItem(CACHE_KEY)||'null'); if(c && (Date.now()-c.t)<CACHE_TTL){ process(c.d); return; } } catch(e){}
-  fetch('https://api.github.com/repos/'+REPO+'/releases?per_page=20')
+  fetch('https://api.github.com/repos/DanDim1/NanoTracker/releases?per_page=20')
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(d){ if(!d) return; try{ sessionStorage.setItem(CACHE_KEY, JSON.stringify({t:Date.now(),d:d})); }catch(e){} process(d); })
     .catch(function(){});
